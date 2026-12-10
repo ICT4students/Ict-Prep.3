@@ -1464,7 +1464,7 @@
     const selectedTopic = document.getElementById('revTopicSelect').value;
 
     // إظهار مرجع رموز خرائط التدفق داخل تبويب المقالي فقط عند اختيار الدرس الأول
-    document.getElementById('fcSymbolsGuideInEssay').classList.toggle('hidden', selectedTopic !== 'U1L1');
+    document.getElementById('fcSymbolsGuideInEssay').classList.toggle('hidden', selectedTopic !== 'U1L2');
 
     ['tf', 'mcq', 'essay'].forEach(tabKey => {
       const sectionCards = document.getElementById(`section-${tabKey}`).querySelectorAll('.q-card');
