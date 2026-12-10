@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICT - Eng: Bishoy Nabil | Prep.3 Official Portal</title>
+  <title>ICT with Eng: Bishoy Nabil | Prep.3 Official Portal</title>
   <style>
     :root {
       --primary: #800020;
@@ -232,30 +232,30 @@
       border: 1px solid #e0c3cb;
     }
 
-    /* Embedded Flowchart Guide & Interactive Diagrams */
-    .fc-embedded-box {
+    /* Flowchart Reference Guide inside Essay Tab */
+    .fc-guide-banner {
       background: #ffffff;
       border: 1.5px solid #dec3ca;
       border-top: 4px solid var(--primary);
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
     }
     .symbols-guide {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
-      margin: 14px 0 20px;
+      margin-top: 12px;
     }
     .symbol-box {
       background: #fcf9fa;
       border: 1px solid #e2cdd3;
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
     }
-    .symbol-box h4 { margin: 6px 0 3px; color: var(--primary); font-size: 14.5px; }
+    .symbol-box h4 { margin: 6px 0 3px; color: var(--primary); font-size: 14px; }
     .symbol-box p { margin: 0; font-size: 12.5px; color: #555; }
     .diagram-wrapper {
       background: #fafafa;
@@ -355,7 +355,7 @@
 <body>
 
 <div class="hero">
-  <h1>ICT - Eng: Bishoy Nabil — Prep.3 Official Portal</h1>
+  <h1>ICT with Eng: Bishoy Nabil — Prep.3 Official Portal</h1>
   <p>First Term • Online Homework (9 Lessons) & Interactive Lesson Evaluations</p>
   <div class="main-nav">
     <button class="nav-mode-btn active" id="navHwBtn" onclick="switchPortalMode('homework')">📘 بوابة الواجبات المنزلية (9 دروس)</button>
@@ -426,7 +426,7 @@
   <div id="portal-revision" class="hidden">
     <div class="controls-card">
       <div class="stats-bar">
-        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 66</span>
+        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 72</span>
         <span class="stat-pill" id="mistakesPill">❌ Mistakes: 0</span>
         <span class="stat-pill" id="visibleCountPill">📋 Showing: All Questions</span>
       </div>
@@ -437,7 +437,7 @@
           <option value="all">All Lessons (عرض جميع أسئلة الدروس)</option>
           <optgroup label="Unit 1: Artificial Intelligence and Programming Languages">
             <option value="U1L1">Unit 1 - Lesson 1: Computational Thinking and Problem Solving</option>
-            <option value="U1L2">Unit 1 - Lesson 2: Artificial Intelligence Algorithms (+ Flowcharts Diagrams)</option>
+            <option value="U1L2">Unit 1 - Lesson 2: Artificial Intelligence Algorithms (+ Flowcharts)</option>
             <option value="U1L3">Unit 1 - Lesson 3: Strings and Lists in Python</option>
             <option value="U1L4">Unit 1 - Lesson 4: Functions with Parameters in Python</option>
             <option value="U1L5">Unit 1 - Lesson 5: Handling User Input Errors in Python</option>
@@ -452,9 +452,9 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" id="tabBtn-tf" onclick="switchRevTab('tf', this)">1. True or False (24)</button>
-        <button class="tab-btn" id="tabBtn-mcq" onclick="switchRevTab('mcq', this)">2. Multiple Choice (38)</button>
-        <button class="tab-btn" id="tabBtn-essay" onclick="switchRevTab('essay', this)">3. Essay, Class Eval & Code (74)</button>
+        <button class="tab-btn active" id="tabBtn-tf" onclick="switchRevTab('tf', this)">1. True or False</button>
+        <button class="tab-btn" id="tabBtn-mcq" onclick="switchRevTab('mcq', this)">2. Multiple Choice</button>
+        <button class="tab-btn" id="tabBtn-essay" onclick="switchRevTab('essay', this)">3. Essay, Class Eval & Code</button>
       </div>
 
       <div class="filter-row">
@@ -464,40 +464,42 @@
       </div>
     </div>
 
-    <!-- Embedded Flowcharts Guide & Interactive Diagrams (Shows automatically inside Lesson 2: Artificial Intelligence Algorithms) -->
-    <div id="embeddedFlowchartsSection" class="fc-embedded-box hidden">
-      <h3 style="margin-top:0; color:var(--primary);">📊 شرح رموز خرائط التدفق (Flowcharts) وتدريبات الرسومات التفاعلية</h3>
-      <p style="color:#444; margin-bottom:12px; font-size:14.5px;">خريطة التدفق هي تمثيل بياني يعتمد على أشكال قياسية لتوضيح خطوات الخوارزمية بالترتيب المنطقي:</p>
+    <!-- Tab 1: True or False -->
+    <div id="section-tf"></div>
 
-      <div class="symbols-guide">
-        <div class="symbol-box">
-          <svg width="110" height="46"><rect x="10" y="5" width="90" height="34" rx="17" fill="#f3e6e9" stroke="#800020" stroke-width="2.5"/><text x="55" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#800020">Start / End</text></svg>
-          <h4>Terminal (Oval)</h4>
-          <p>يمثل بداية ونهاية الخريطة</p>
-        </div>
-        <div class="symbol-box">
-          <svg width="120" height="46"><polygon points="22,5 112,5 98,40 8,40" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2.5"/><text x="60" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="#1b6ca8">Input / Output</text></svg>
-          <h4>Parallelogram</h4>
-          <p>لإدخال البيانات (Read) وإخراج النتائج (Print)</p>
-        </div>
-        <div class="symbol-box">
-          <svg width="110" height="46"><rect x="10" y="5" width="90" height="34" rx="4" fill="#eef9f1" stroke="#28a745" stroke-width="2.5"/><text x="55" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#28a745">Process</text></svg>
-          <h4>Rectangle</h4>
-          <p>للعمليات الحسابية والمعالجة</p>
-        </div>
-        <div class="symbol-box">
-          <svg width="110" height="50"><polygon points="55,3 104,25 55,47 6,25" fill="#fff8e6" stroke="#d98200" stroke-width="2.5"/><text x="55" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">Decision?</text></svg>
-          <h4>Diamond</h4>
-          <p>لاتخاذ قرار أو مقارنة (Yes / No)</p>
+    <!-- Tab 2: Multiple Choice (Includes Interactive Flowchart Diagrams in Lesson 2) -->
+    <div id="section-mcq" class="hidden"></div>
+
+    <!-- Tab 3: Essay & Code (Includes Flowchart Symbols Visual Guide in Lesson 2) -->
+    <div id="section-essay" class="hidden">
+      <div id="fcSymbolsGuideInEssay" class="fc-guide-banner hidden">
+        <h3 style="margin:0 0 6px; color:var(--primary);">📊 ملخص رموز خرائط التدفق (Flowcharts Symbols Reference)</h3>
+        <p style="color:#444; margin:0; font-size:14px;">مرجع سريع لأشكال خرائط التدفق القياسية قبل مراجعة الأسئلة المقالية:</p>
+        <div class="symbols-guide">
+          <div class="symbol-box">
+            <svg width="110" height="44"><rect x="10" y="4" width="90" height="34" rx="17" fill="#f3e6e9" stroke="#800020" stroke-width="2.5"/><text x="55" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#800020">Start / End</text></svg>
+            <h4>Terminal (Oval)</h4>
+            <p>بداية ونهاية الخريطة</p>
+          </div>
+          <div class="symbol-box">
+            <svg width="120" height="44"><polygon points="22,4 112,4 98,38 8,38" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2.5"/><text x="60" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#1b6ca8">Input / Output</text></svg>
+            <h4>Parallelogram</h4>
+            <p>إدخال البيانات (Read) وإخراج النتائج (Print)</p>
+          </div>
+          <div class="symbol-box">
+            <svg width="110" height="44"><rect x="10" y="4" width="90" height="34" rx="4" fill="#eef9f1" stroke="#28a745" stroke-width="2.5"/><text x="55" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#28a745">Process</text></svg>
+            <h4>Rectangle</h4>
+            <p>العمليات الحسابية والمعالجة</p>
+          </div>
+          <div class="symbol-box">
+            <svg width="110" height="48"><polygon points="55,3 104,24 55,45 6,24" fill="#fff8e6" stroke="#d98200" stroke-width="2.5"/><text x="55" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">Decision?</text></svg>
+            <h4>Diamond</h4>
+            <p>اتخاذ قرار أو مقارنة (Yes / No)</p>
+          </div>
         </div>
       </div>
-
-      <div id="flowchartsQuestionsContainer"></div>
+      <div id="essayCardsList"></div>
     </div>
-
-    <div id="section-tf"></div>
-    <div id="section-mcq" class="hidden"></div>
-    <div id="section-essay" class="hidden"></div>
   </div>
 
   <footer>
@@ -517,143 +519,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* ================= DATA: EMBEDDED FLOWCHARTS DIAGRAMS & QUIZ (INSIDE LESSON 2) ================= */
-  const FLOWCHART_QUIZ = [
-    {
-      q: "Diagram 1: Complete the missing step inside box [ ? ] in the following Flowchart for adding two numbers (A and B):",
-      svg: `<svg width="260" height="330" viewBox="0 0 260 330">
-        <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
-        <rect x="75" y="10" width="110" height="36" rx="18" fill="#800020"/><text x="130" y="33" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Start</text>
-        <line x1="130" y1="46" x2="130" y2="72" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
-        <polygon points="65,75 215,75 195,115 45,115" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="130" y="100" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Read A, B</text>
-        <line x1="130" y1="115" x2="130" y2="142" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
-        <rect x="55" y="145" width="150" height="40" rx="4" fill="#fff3cd" stroke="#d98200" stroke-width="2.5" stroke-dasharray="5,3"/><text x="130" y="170" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="14">[  ?  ]</text>
-        <line x1="130" y1="185" x2="130" y2="212" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
-        <polygon points="65,215 215,215 195,255 45,255" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="130" y="240" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Print Sum</text>
-        <line x1="130" y1="255" x2="130" y2="282" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
-        <rect x="75" y="285" width="110" height="36" rx="18" fill="#800020"/><text x="130" y="308" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">End</text>
-      </svg>`,
-      opts: ["Sum = A + B", "Read Sum", "Is A > B?", "Print A, B"],
-      ans: 0,
-      exp: "صحيح: الرمز الناقص هو مستطيل معالجة (Rectangle) تُحسب بداخله المعادلة Sum = A + B قبل طباعتها."
-    },
-    {
-      q: "Diagram 2: Look at the Decision Flowchart below. What will be printed if the user enters Num = 7?",
-      svg: `<svg width="340" height="310" viewBox="0 0 340 310">
-        <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
-        <rect x="115" y="8" width="110" height="34" rx="17" fill="#800020"/><text x="170" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Start</text>
-        <line x1="170" y1="42" x2="170" y2="64" stroke="#800020" stroke-width="2" marker-end="url(#arr2)"/>
-        <polygon points="105,67 255,67 235,103 85,103" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="170" y="90" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Input Num</text>
-        <line x1="170" y1="103" x2="170" y2="124" stroke="#800020" stroke-width="2" marker-end="url(#arr2)"/>
-        <polygon points="170,127 255,165 170,203 85,165" fill="#fff8e6" stroke="#d98200" stroke-width="2.5"/><text x="170" y="170" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="12">Num % 2 == 0?</text>
-        <line x1="85" y1="165" x2="55" y2="165" stroke="#28a745" stroke-width="2"/><line x1="55" y1="165" x2="55" y2="205" stroke="#28a745" stroke-width="2" marker-end="url(#arr2)"/>
-        <text x="68" y="158" fill="#28a745" font-weight="bold" font-size="12">Yes</text>
-        <polygon points="15,208 105,208 95,244 5,244" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="55" y="230" text-anchor="middle" fill="#155724" font-weight="bold" font-size="12">Print "Even"</text>
-        <line x1="255" y1="165" x2="285" y2="165" stroke="#dc3545" stroke-width="2"/><line x1="285" y1="165" x2="285" y2="205" stroke="#dc3545" stroke-width="2" marker-end="url(#arr2)"/>
-        <text x="272" y="158" fill="#dc3545" font-weight="bold" font-size="12">No</text>
-        <polygon points="245,208 335,208 325,244 235,244" fill="#fdf1f2" stroke="#dc3545" stroke-width="2"/><text x="285" y="230" text-anchor="middle" fill="#721c24" font-weight="bold" font-size="12">Print "Odd"</text>
-        <line x1="55" y1="244" x2="55" y2="280" stroke="#800020" stroke-width="2"/><line x1="55" y1="280" x2="115" y2="280" stroke="#800020" stroke-width="2"/>
-        <line x1="285" y1="244" x2="285" y2="280" stroke="#800020" stroke-width="2"/><line x1="285" y1="280" x2="225" y2="280" stroke="#800020" stroke-width="2"/>
-        <rect x="115" y="263" width="110" height="34" rx="17" fill="#800020"/><text x="170" y="285" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">End</text>
-      </svg>`,
-      opts: ['Even', 'Odd', '7', 'Nothing'],
-      ans: 1,
-      exp: "باقي قسمة 7 على 2 يساوي 1 (لا يساوي 0)، فيتجه السهم إلى فرع No ويطبع Odd."
-    },
-    {
-      q: "Diagram 3: In the Student Result Flowchart below, what is the missing condition inside the Diamond [ ? ] if the passing score is 50 or more?",
-      svg: `<svg width="340" height="270" viewBox="0 0 340 270">
-        <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
-        <polygon points="105,12 255,12 235,48 85,48" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="170" y="35" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Read Score</text>
-        <line x1="170" y1="48" x2="170" y2="74" stroke="#800020" stroke-width="2" marker-end="url(#arr3)"/>
-        <polygon points="170,77 255,115 170,153 85,115" fill="#fff3cd" stroke="#d98200" stroke-width="2.5"/><text x="170" y="120" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="13">[  ?  ]</text>
-        <line x1="85" y1="115" x2="55" y2="115" stroke="#28a745" stroke-width="2"/><line x1="55" y1="115" x2="55" y2="155" stroke="#28a745" stroke-width="2" marker-end="url(#arr3)"/>
-        <text x="68" y="108" fill="#28a745" font-weight="bold" font-size="12">Yes</text>
-        <polygon points="15,158 105,158 95,194 5,194" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="55" y="180" text-anchor="middle" fill="#155724" font-weight="bold" font-size="12">Print "Pass"</text>
-        <line x1="255" y1="115" x2="285" y2="115" stroke="#dc3545" stroke-width="2"/><line x1="285" y1="115" x2="285" y2="155" stroke="#dc3545" stroke-width="2" marker-end="url(#arr3)"/>
-        <text x="272" y="108" fill="#dc3545" font-weight="bold" font-size="12">No</text>
-        <polygon points="245,158 335,158 325,194 235,194" fill="#fdf1f2" stroke="#dc3545" stroke-width="2"/><text x="285" y="180" text-anchor="middle" fill="#721c24" font-weight="bold" font-size="12">Print "Fail"</text>
-        <rect x="115" y="222" width="110" height="34" rx="17" fill="#800020"/><text x="170" y="244" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">End</text>
-        <line x1="55" y1="194" x2="55" y2="239" stroke="#800020" stroke-width="2"/><line x1="55" y1="239" x2="115" y2="239" stroke="#800020" stroke-width="2"/>
-        <line x1="285" y1="194" x2="285" y2="239" stroke="#800020" stroke-width="2"/><line x1="285" y1="239" x2="225" y2="239" stroke="#800020" stroke-width="2"/>
-      </svg>`,
-      opts: ["Score < 50", "Score >= 50", "Score == 0", "Score + 50"],
-      ans: 1,
-      exp: "للطباعة Pass في فرع Yes يجب أن يكون الشرط Score >= 50 (أكبر من أو يساوي 50)."
-    },
-    {
-      q: "Diagram 4: Trace the Loop Flowchart below. What numbers will be printed on the screen?",
-      svg: `<svg width="310" height="310" viewBox="0 0 310 310">
-        <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
-        <rect x="95" y="8" width="100" height="32" rx="16" fill="#800020"/><text x="145" y="29" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Start</text>
-        <line x1="145" y1="40" x2="145" y2="60" stroke="#800020" stroke-width="2" marker-end="url(#arr4)"/>
-        <rect x="95" y="63" width="100" height="34" rx="4" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="145" y="85" text-anchor="middle" fill="#155724" font-weight="bold" font-size="13">M = 1</text>
-        <line x1="145" y1="97" x2="145" y2="118" stroke="#800020" stroke-width="2" marker-end="url(#arr4)"/>
-        <polygon points="145,121 215,155 145,189 75,155" fill="#fff8e6" stroke="#d98200" stroke-width="2.5"/><text x="145" y="160" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="13">M <= 3 ?</text>
-        <line x1="145" y1="189" x2="145" y2="210" stroke="#28a745" stroke-width="2" marker-end="url(#arr4)"/>
-        <text x="162" y="203" fill="#28a745" font-weight="bold" font-size="12">Yes</text>
-        <polygon points="95,213 205,213 190,247 80,247" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="145" y="235" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Print M</text>
-        <line x1="145" y1="247" x2="145" y2="266" stroke="#800020" stroke-width="2" marker-end="url(#arr4)"/>
-        <rect x="90" y="269" width="110" height="32" rx="4" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="145" y="290" text-anchor="middle" fill="#155724" font-weight="bold" font-size="13">M = M + 1</text>
-        <polyline points="90,285 35,285 35,108 145,108" fill="none" stroke="#1b6ca8" stroke-width="2" marker-end="url(#arr4)"/>
-        <line x1="215" y1="155" x2="255" y2="155" stroke="#dc3545" stroke-width="2" marker-end="url(#arr4)"/>
-        <text x="230" y="148" fill="#dc3545" font-weight="bold" font-size="12">No</text>
-        <rect x="258" y="139" width="48" height="32" rx="16" fill="#800020"/><text x="282" y="160" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">End</text>
-      </svg>`,
-      opts: ["1, 2", "1, 2, 3", "1, 2, 3, 4", "3 only"],
-      ans: 1,
-      exp: "يبدأ العداد M = 1 ويطبع 1 ثم 2 ثم 3، وعندما يصبح M = 4 يصبح الشرط M <= 3 خطأ (No) فينتهي البرنامج."
-    }
-  ];
-
-  function renderFlowcharts() {
-    const box = document.getElementById('flowchartsQuestionsContainer');
-    const letters = ['A', 'B', 'C', 'D'];
-    box.innerHTML = FLOWCHART_QUIZ.map((item, i) => `
-      <div class="q-card" id="fc-card-${i}">
-        <div class="q-header">
-          <span class="q-num">Flowchart #${i + 1}</span>
-          <div class="q-text">${item.q}</div>
-        </div>
-        ${item.svg ? `<div class="diagram-wrapper">${item.svg}</div>` : ''}
-        <div class="options-grid">
-          ${item.opts.map((opt, idx) => `
-            <button class="opt-btn" onclick="checkFlowchartQ(${i}, ${idx}, this)">
-              <strong>${letters[idx]})</strong> <span>${opt}</span>
-            </button>
-          `).join('')}
-        </div>
-        <div class="feedback-box" id="fc-fb-${i}">${item.exp}</div>
-      </div>
-    `).join('');
-  }
-
-  function checkFlowchartQ(idx, chosenIdx, btn) {
-    const card = document.getElementById(`fc-card-${idx}`);
-    if (card.dataset.answered) return;
-    card.dataset.answered = "true";
-
-    const correctIdx = FLOWCHART_QUIZ[idx].ans;
-    const buttons = card.querySelectorAll('.opt-btn');
-    buttons.forEach(b => b.disabled = true);
-
-    const fb = document.getElementById(`fc-fb-${idx}`);
-    if (chosenIdx === correctIdx) {
-      btn.classList.add('opt-correct');
-      card.classList.add('correct');
-      fb.classList.add('show', 'fb-ok');
-      revScore++;
-    } else {
-      btn.classList.add('opt-wrong');
-      buttons[correctIdx].classList.add('opt-correct');
-      card.classList.add('wrong');
-      fb.classList.add('show', 'fb-err');
-      revMistakes.add(`fc-card-${idx}`);
-    }
-    updateRevStats();
-  }
-
-  /* ================= DATA: 9 HOMEWORK LESSONS (MATCHING OFFICIAL TABLE OF CONTENTS) ================= */
+  /* ================= DATA: 9 HOMEWORK LESSONS ================= */
   const LESSONS = {
     "1": {
       title: "Unit 1 - Lesson 1: Computational Thinking and Problem Solving",
@@ -1179,7 +1045,7 @@
     { topic: "U1L1", q: "To display results and outputs on the screen, the input() function is used.", ans: "False", exp: "خطأ: دالة print() لعرض المخرجات، ودالة input() لإدخال البيانات." },
     { topic: "U1L1", q: "It is preferable to use the int data type instead of float when calculating averages to avoid losing precision if the result is a decimal.", ans: "False", exp: "خطأ: يُفضل float لحساب المتوسطات للحفاظ على الكسور العشرية." },
 
-    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms
+    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms (Includes Flowchart T/F)
     { topic: "U1L2", q: "The Diamond symbol is used to represent the decision-making process in flowcharts.", ans: "True", exp: "صحيح: شكل المعين (Diamond) يُستخدم لاتخاذ القرار أو المقارنة في خرائط التدفق." },
     { topic: "U1L2", q: "The Terminal (Oval) symbol is used to represent the beginning and end of a flowchart.", ans: "True", exp: "صحيح: الشكل البيضاوي (Terminal) يمثل البداية والنهاية." },
     { topic: "U1L2", q: "The rectangle symbol is used to represent a data entry operation.", ans: "False", exp: "خطأ: المستطيل للمعالجة والعمليات الحسابية، أما إدخال البيانات فيستخدم متوازي الأضلاع." },
@@ -1206,9 +1072,98 @@
     { topic: "U1L1", q: "The problem-solving approach involves several terms, and the term used to describe 'preparing a glass of juice' is:", opts: ["Flowchart", "Algorithm", "Problem", "Code"], ans: 2, exp: "إعداد كوب عصير يمثل 'المشكلة' (Problem) المطلوب تحقيقها كهدف." },
     { topic: "U1L1", q: "What is the scientific term for focusing on important information and excluding unnecessary details?", opts: ["Algorithm", "Problem analysis", "Pattern recognition", "Abstraction"], ans: 3, exp: "التجريد (Abstraction) هو التركيز على المعلومات المهمة واستبعاد التفاصيل غير الضرورية." },
 
-    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms
+    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms (Includes Flowchart MCQs + Interactive SVG Diagrams)
     { topic: "U1L2", q: "When drawing flowcharts, we use:", opts: ["Standard shapes and lines", "All geometric symbols", "One geometric shape", "Circles only"], ans: 0, exp: "نستخدم أشكالاً قياسية وخطوط اتجاه (Standard shapes and lines)." },
     { topic: "U1L2", q: "A diagrammatic representation that uses standard shapes to illustrate the sequence of operations for solving a problem is called:", opts: ["A problem", "An algorithm", "Flowcharts", "Code"], ans: 2, exp: "خرائط التدفق (Flowcharts) هي التمثيل التخطيطي بالأشكال القياسية." },
+    {
+      topic: "U1L2",
+      q: "Complete the missing step inside box [ ? ] in the following Flowchart for adding two numbers (A and B):",
+      svg: `<svg width="260" height="330" viewBox="0 0 260 330">
+        <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
+        <rect x="75" y="10" width="110" height="36" rx="18" fill="#800020"/><text x="130" y="33" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Start</text>
+        <line x1="130" y1="46" x2="130" y2="72" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
+        <polygon points="65,75 215,75 195,115 45,115" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="130" y="100" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Read A, B</text>
+        <line x1="130" y1="115" x2="130" y2="142" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
+        <rect x="55" y="145" width="150" height="40" rx="4" fill="#fff3cd" stroke="#d98200" stroke-width="2.5" stroke-dasharray="5,3"/><text x="130" y="170" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="14">[  ?  ]</text>
+        <line x1="130" y1="185" x2="130" y2="212" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
+        <polygon points="65,215 215,215 195,255 45,255" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="130" y="240" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Print Sum</text>
+        <line x1="130" y1="255" x2="130" y2="282" stroke="#800020" stroke-width="2" marker-end="url(#arr1)"/>
+        <rect x="75" y="285" width="110" height="36" rx="18" fill="#800020"/><text x="130" y="308" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">End</text>
+      </svg>`,
+      opts: ["Sum = A + B", "Read Sum", "Is A > B?", "Print A, B"],
+      ans: 0,
+      exp: "صحيح: الرمز الناقص هو مستطيل معالجة (Rectangle) تُحسب بداخله المعادلة Sum = A + B قبل طباعتها."
+    },
+    {
+      topic: "U1L2",
+      q: "Look at the Decision Flowchart below. What will be printed if the user enters Num = 7?",
+      svg: `<svg width="340" height="310" viewBox="0 0 340 310">
+        <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
+        <rect x="115" y="8" width="110" height="34" rx="17" fill="#800020"/><text x="170" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Start</text>
+        <line x1="170" y1="42" x2="170" y2="64" stroke="#800020" stroke-width="2" marker-end="url(#arr2)"/>
+        <polygon points="105,67 255,67 235,103 85,103" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="170" y="90" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Input Num</text>
+        <line x1="170" y1="103" x2="170" y2="124" stroke="#800020" stroke-width="2" marker-end="url(#arr2)"/>
+        <polygon points="170,127 255,165 170,203 85,165" fill="#fff8e6" stroke="#d98200" stroke-width="2.5"/><text x="170" y="170" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="12">Num % 2 == 0?</text>
+        <line x1="85" y1="165" x2="55" y2="165" stroke="#28a745" stroke-width="2"/><line x1="55" y1="165" x2="55" y2="205" stroke="#28a745" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="68" y="158" fill="#28a745" font-weight="bold" font-size="12">Yes</text>
+        <polygon points="15,208 105,208 95,244 5,244" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="55" y="230" text-anchor="middle" fill="#155724" font-weight="bold" font-size="12">Print "Even"</text>
+        <line x1="255" y1="165" x2="285" y2="165" stroke="#dc3545" stroke-width="2"/><line x1="285" y1="165" x2="285" y2="205" stroke="#dc3545" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="272" y="158" fill="#dc3545" font-weight="bold" font-size="12">No</text>
+        <polygon points="245,208 335,208 325,244 235,244" fill="#fdf1f2" stroke="#dc3545" stroke-width="2"/><text x="285" y="230" text-anchor="middle" fill="#721c24" font-weight="bold" font-size="12">Print "Odd"</text>
+        <line x1="55" y1="244" x2="55" y2="280" stroke="#800020" stroke-width="2"/><line x1="55" y1="280" x2="115" y2="280" stroke="#800020" stroke-width="2"/>
+        <line x1="285" y1="244" x2="285" y2="280" stroke="#800020" stroke-width="2"/><line x1="285" y1="280" x2="225" y2="280" stroke="#800020" stroke-width="2"/>
+        <rect x="115" y="263" width="110" height="34" rx="17" fill="#800020"/><text x="170" y="285" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">End</text>
+      </svg>`,
+      opts: ['Even', 'Odd', '7', 'Nothing'],
+      ans: 1,
+      exp: "باقي قسمة 7 على 2 يساوي 1 (لا يساوي 0)، فيتجه السهم إلى فرع No ويطبع Odd."
+    },
+    {
+      topic: "U1L2",
+      q: "In the Student Result Flowchart below, what is the missing condition inside the Diamond [ ? ] if the passing score is 50 or more?",
+      svg: `<svg width="340" height="270" viewBox="0 0 340 270">
+        <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
+        <polygon points="105,12 255,12 235,48 85,48" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="170" y="35" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Read Score</text>
+        <line x1="170" y1="48" x2="170" y2="74" stroke="#800020" stroke-width="2" marker-end="url(#arr3)"/>
+        <polygon points="170,77 255,115 170,153 85,115" fill="#fff3cd" stroke="#d98200" stroke-width="2.5"/><text x="170" y="120" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="13">[  ?  ]</text>
+        <line x1="85" y1="115" x2="55" y2="115" stroke="#28a745" stroke-width="2"/><line x1="55" y1="115" x2="55" y2="155" stroke="#28a745" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="68" y="108" fill="#28a745" font-weight="bold" font-size="12">Yes</text>
+        <polygon points="15,158 105,158 95,194 5,194" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="55" y="180" text-anchor="middle" fill="#155724" font-weight="bold" font-size="12">Print "Pass"</text>
+        <line x1="255" y1="115" x2="285" y2="115" stroke="#dc3545" stroke-width="2"/><line x1="285" y1="115" x2="285" y2="155" stroke="#dc3545" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="272" y="108" fill="#dc3545" font-weight="bold" font-size="12">No</text>
+        <polygon points="245,158 335,158 325,194 235,194" fill="#fdf1f2" stroke="#dc3545" stroke-width="2"/><text x="285" y="180" text-anchor="middle" fill="#721c24" font-weight="bold" font-size="12">Print "Fail"</text>
+        <rect x="115" y="222" width="110" height="34" rx="17" fill="#800020"/><text x="170" y="244" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">End</text>
+        <line x1="55" y1="194" x2="55" y2="239" stroke="#800020" stroke-width="2"/><line x1="55" y1="239" x2="115" y2="239" stroke="#800020" stroke-width="2"/>
+        <line x1="285" y1="194" x2="285" y2="239" stroke="#800020" stroke-width="2"/><line x1="285" y1="239" x2="225" y2="239" stroke="#800020" stroke-width="2"/>
+      </svg>`,
+      opts: ["Score < 50", "Score >= 50", "Score == 0", "Score + 50"],
+      ans: 1,
+      exp: "للطباعة Pass في فرع Yes يجب أن يكون الشرط Score >= 50 (أكبر من أو يساوي 50)."
+    },
+    {
+      topic: "U1L2",
+      q: "Trace the Loop Flowchart below. What numbers will be printed on the screen?",
+      svg: `<svg width="310" height="310" viewBox="0 0 310 310">
+        <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#800020"/></marker></defs>
+        <rect x="95" y="8" width="100" height="32" rx="16" fill="#800020"/><text x="145" y="29" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Start</text>
+        <line x1="145" y1="40" x2="145" y2="60" stroke="#800020" stroke-width="2" marker-end="url(#arr4)"/>
+        <rect x="95" y="63" width="100" height="34" rx="4" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="145" y="85" text-anchor="middle" fill="#155724" font-weight="bold" font-size="13">M = 1</text>
+        <line x1="145" y1="97" x2="145" y2="118" stroke="#800020" stroke-width="2" marker-end="url(#arr4)"/>
+        <polygon points="145,121 215,155 145,189 75,155" fill="#fff8e6" stroke="#d98200" stroke-width="2.5"/><text x="145" y="160" text-anchor="middle" fill="#b36b00" font-weight="bold" font-size="13">M <= 3 ?</text>
+        <line x1="145" y1="189" x2="145" y2="210" stroke="#28a745" stroke-width="2" marker-end="url(#arr4)"/>
+        <text x="162" y="203" fill="#28a745" font-weight="bold" font-size="12">Yes</text>
+        <polygon points="95,213 205,213 190,247 80,247" fill="#eef6fc" stroke="#1b6ca8" stroke-width="2"/><text x="145" y="235" text-anchor="middle" fill="#1b6ca8" font-weight="bold" font-size="13">Print M</text>
+        <line x1="145" y1="247" x2="145" y2="266" stroke="#800020" stroke-width="2" marker-end="url(#arr4)"/>
+        <rect x="90" y="269" width="110" height="32" rx="4" fill="#eef9f1" stroke="#28a745" stroke-width="2"/><text x="145" y="290" text-anchor="middle" fill="#155724" font-weight="bold" font-size="13">M = M + 1</text>
+        <polyline points="90,285 35,285 35,108 145,108" fill="none" stroke="#1b6ca8" stroke-width="2" marker-end="url(#arr4)"/>
+        <line x1="215" y1="155" x2="255" y2="155" stroke="#dc3545" stroke-width="2" marker-end="url(#arr4)"/>
+        <text x="230" y="148" fill="#dc3545" font-weight="bold" font-size="12">No</text>
+        <rect x="258" y="139" width="48" height="32" rx="16" fill="#800020"/><text x="282" y="160" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">End</text>
+      </svg>`,
+      opts: ["1, 2", "1, 2, 3", "1, 2, 3, 4", "3 only"],
+      ans: 1,
+      exp: "يبدأ العداد M = 1 ويطبع 1 ثم 2 ثم 3، وعندما يصبح M = 4 يصبح الشرط M <= 3 خطأ (No) فينتهي البرنامج."
+    },
     { topic: "U1L2", q: "What is the correct output of the following code?", code: 'num = 4\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "It prints nothing"], ans: 1, exp: "باقي قسمة 4 على 2 يساوي 0، فيطبع Even." },
     { topic: "U1L2", q: "What is the correct output of the following code?", code: 'num = 50\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "Prints nothing"], ans: 1, exp: "العدد 50 زوجي ويقبل القسمة على 2 بدون باقٍ، لذا يطبع Even." },
     { topic: "U1L2", q: "In the code (sum += i), what does this operation mean in programming?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "اختصار لعملية الجمع التراكمي sum = sum + i." },
@@ -1264,7 +1219,7 @@
     { topic: "U1L1", q: "State the basic steps of computational thinking skills when facing a new problem.", ans: "1. Decomposition (breaking the problem into smaller parts)\n2. Pattern Recognition (finding similarities)\n3. Abstraction (focusing on essential details)\n4. Algorithm Design (creating step-by-step instructions)" },
     { topic: "U1L1", q: "Explain why it is preferable to use the float data type instead of int when calculating an average.", ans: "Because dividing a sum by the count often produces a decimal remainder (e.g., 85.5), and int removes the decimal part causing loss of accuracy." },
 
-    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms
+    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms (Includes Flowchart Essay Questions)
     { topic: "U1L2", q: "Summarize the main symbols used in Flowchart design and their functions.", ans: "1. Terminal (Oval): Start and End of the flowchart.\n2. Input / Output (Parallelogram): Reading inputs (Read/Input) and displaying outputs (Print/Output).\n3. Process (Rectangle): Arithmetic operations and data processing.\n4. Decision (Diamond): Conditional comparisons with Yes/No branches.\n5. Flow Lines (Arrows): Show the direction of execution." },
     { topic: "U1L2", q: "What is the primary function of the 'diamond' shape in flowcharts?", ans: "It represents a decision or condition (comparison) that branches into two paths (Yes/True or No/False)." },
     { topic: "U1L2", q: "Define 'algorithm' and briefly explain the purpose of using sorting algorithms in programming.", ans: "Algorithm: A step-by-step set of logically ordered instructions to solve a specific problem.\nPurpose of Sorting Algorithms: To arrange data in a specific order (ascending or descending), making searching and data analysis faster and easier." },
@@ -1387,6 +1342,7 @@
         <div class="topic-tag">${TOPIC_NAMES[item.topic]}</div>
         <div class="q-header"><span class="q-num">MCQ #${i + 1}</span><div class="q-text">${item.q}</div></div>
         ${item.code ? `<pre class="code-snippet">${escapeHtml(item.code)}</pre>` : ''}
+        ${item.svg ? `<div class="diagram-wrapper">${item.svg}</div>` : ''}
         <div class="options-grid">
           ${item.opts.map((opt, idx) => `<button class="opt-btn" onclick="checkRevMCQ(${i}, ${idx}, this)"><strong>${letters[idx]})</strong> <span>${escapeHtml(opt)}</span></button>`).join('')}
         </div>
@@ -1394,7 +1350,7 @@
       </div>
     `).join('');
 
-    document.getElementById('section-essay').innerHTML = ESSAY_DATA.map((item, i) => `
+    document.getElementById('essayCardsList').innerHTML = ESSAY_DATA.map((item, i) => `
       <div class="q-card" id="card-essay-${i}" data-topic="${item.topic}" data-search="${(item.q + ' ' + item.ans + ' ' + TOPIC_NAMES[item.topic]).toLowerCase()}">
         <div class="topic-tag">${TOPIC_NAMES[item.topic]}</div>
         <div class="q-header"><span class="q-num">Q #${i + 1}</span><div class="q-text">${item.q}</div></div>
@@ -1475,7 +1431,7 @@
   }
 
   function updateRevStats() {
-    const maxObj = TF_DATA.length + MCQ_DATA.length + FLOWCHART_QUIZ.length;
+    const maxObj = TF_DATA.length + MCQ_DATA.length;
     document.getElementById('scorePill').innerText = `🎯 Score: ${revScore} / ${maxObj}`;
     document.getElementById('mistakesPill').innerText = `❌ Mistakes: ${revMistakes.size}`;
     document.getElementById('mistakesFilterBtn').innerText = mistakesOnly
@@ -1493,9 +1449,8 @@
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     const selectedTopic = document.getElementById('revTopicSelect').value;
 
-    // إظهار شرح وتدريبات الفلوتشارت المصورة تلقائياً عند اختيار الدرس الثاني (Artificial Intelligence Algorithms)
-    const showFc = (selectedTopic === 'U1L2');
-    document.getElementById('embeddedFlowchartsSection').classList.toggle('hidden', !showFc);
+    // إظهار ملخص رموز خرائط التدفق داخل تبويب المقالي فقط عند اختيار الدرس الثاني
+    document.getElementById('fcSymbolsGuideInEssay').classList.toggle('hidden', selectedTopic !== 'U1L2');
 
     ['tf', 'mcq', 'essay'].forEach(tabKey => {
       const sectionCards = document.getElementById(`section-${tabKey}`).querySelectorAll('.q-card');
@@ -1517,7 +1472,7 @@
 
     const totalVisible = Array.from(document.querySelectorAll('#section-tf .q-card, #section-mcq .q-card, #section-essay .q-card'))
       .filter(c => (selectedTopic === 'all' || c.dataset.topic === selectedTopic) && c.dataset.search.includes(query)).length;
-    document.getElementById('visibleCountPill').innerText = `📋 Lesson Total: ${totalVisible + (showFc ? FLOWCHART_QUIZ.length : 0)} Qs`;
+    document.getElementById('visibleCountPill').innerText = `📋 Lesson Total: ${totalVisible} Qs`;
   }
 
   function resetRevProgress() {
@@ -1527,7 +1482,6 @@
     mistakesOnly = false;
     updateRevStats();
     renderRevision();
-    renderFlowcharts();
   }
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -1535,7 +1489,6 @@
   if (pLesson && LESSONS[pLesson]) document.getElementById('lessonSelect').value = pLesson;
   if (urlParams.get('mode') === 'revision') switchPortalMode('revision');
 
-  renderFlowcharts();
   renderRevision();
   updateRevStats();
 </script>
