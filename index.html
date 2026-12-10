@@ -348,10 +348,10 @@
 
 <div class="hero">
   <h1>ICT with Eng: Bishoy Nabil — Prep.3 Official Portal</h1>
-  <p>First Term • Online Homework (9 Lessons) • Weekly Assessments (130 Qs Ordered by Lesson) • Flowcharts Studio</p>
+  <p>First Term • Online Homework (9 Lessons) • Ministry Weekly Evaluations (Weeks 1–11) • Flowcharts Studio</p>
   <div class="main-nav">
     <button class="nav-mode-btn active" id="navHwBtn" onclick="switchPortalMode('homework')">📘 الواجبات المنزلية (9 دروس)</button>
-    <button class="nav-mode-btn" id="navRevBtn" onclick="switchPortalMode('revision')">🎯 التقييمات الأسبوعية مرتبة بالدروس (130)</button>
+    <button class="nav-mode-btn" id="navRevBtn" onclick="switchPortalMode('revision')">🎯 التقييمات الأسبوعية مرتبة بالدروس (Weeks 1–11)</button>
     <button class="nav-mode-btn" id="navFcBtn" onclick="switchPortalMode('flowcharts')">📊 درس خرائط التدفق (Flowcharts)</button>
   </div>
 </div>
@@ -411,33 +411,33 @@
     </div>
   </div>
 
-  <!-- ==================== PORTAL 2: WEEKLY ASSESSMENTS REVISION (ORDERED BY LESSON) ==================== -->
+  <!-- ==================== PORTAL 2: MINISTRY WEEKLY EVALUATIONS (WEEKS 1-11 ORDERED BY LESSON) ==================== -->
   <div id="portal-revision" class="hidden">
     <div class="controls-card">
       <div class="stats-bar">
-        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 53</span>
+        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 59</span>
         <span class="stat-pill" id="mistakesPill">❌ Mistakes: 0</span>
-        <span class="stat-pill" id="visibleCountPill">📋 Showing: 130 Questions</span>
+        <span class="stat-pill" id="visibleCountPill">📋 Showing: All Questions</span>
       </div>
 
       <div class="lesson-filter-box">
-        <label for="revTopicSelect">📚 اختر الدرس / الموضوع (مرتب حسب تسلسل المنهج):</label>
+        <label for="revTopicSelect">📚 اختر الدرس / الأسبوع (مرتب حسب تسلسل المنهج الرسمي):</label>
         <select id="revTopicSelect" onchange="filterRevQuestions()">
-          <option value="all">All Lessons (عرض كل دروس المنهج - 130 سؤال)</option>
-          <option value="L1">Lesson 1 & 2: Computational Thinking, Problem Solving & Flowcharts (التفكير الحسابي وخرائط التدفق)</option>
-          <option value="L2">Lesson 3: Algorithms, Conditions & Loops (الخوارزميات وأنواعها والحلقات التكرارية)</option>
-          <option value="L3">Lesson 4: Python Strings & Indexing (النصوص في بايثون والفهرسة)</option>
-          <option value="L4">Lesson 5: Python Lists & Methods (القوائم والدوال append / remove)</option>
-          <option value="L5">Lesson 6: Python Functions (الدوال والمعاملات def / return)</option>
-          <option value="L6">Lesson 7: Error Handling in Python (معالجة الأخطاء try...except)</option>
-          <option value="L7">Lesson 8 & 9: AI, Machine Learning & Linear Models (الذكاء الاصطناعي والمعادلة الخطية y = wx + b)</option>
+          <option value="all">All Lessons (عرض كل تقييمات المنهج من Week 1 إلى Week 11)</option>
+          <option value="L1">Week 1 & 2: Problem Solving, Computational Thinking & Flowcharts</option>
+          <option value="L2">Week 3 & 6: Algorithms, Conditions & Loops</option>
+          <option value="L3">Week 4: Python Strings & Indexing</option>
+          <option value="L4">Week 5: Python Lists & Methods (append / remove)</option>
+          <option value="L5">Week 7: Functions with Parameters in Python (def / return)</option>
+          <option value="L6">Week 8 & 9: Handling User Input Errors (try...except)</option>
+          <option value="L7">Week 10 & 11: Making Predictions Using AI & Linear Models (y = wx + b)</option>
         </select>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" id="tabBtn-tf" onclick="switchRevTab('tf', this)">1. True or False (15)</button>
-        <button class="tab-btn" id="tabBtn-mcq" onclick="switchRevTab('mcq', this)">2. Multiple Choice (38)</button>
-        <button class="tab-btn" id="tabBtn-essay" onclick="switchRevTab('essay', this)">3. Essay & Code (77)</button>
+        <button class="tab-btn active" id="tabBtn-tf" onclick="switchRevTab('tf', this)">1. True or False (24)</button>
+        <button class="tab-btn" id="tabBtn-mcq" onclick="switchRevTab('mcq', this)">2. Multiple Choice (35)</button>
+        <button class="tab-btn" id="tabBtn-essay" onclick="switchRevTab('essay', this)">3. Essay, Class Eval & Code (74)</button>
       </div>
 
       <div class="filter-row">
@@ -1155,180 +1155,197 @@
     });
   }
 
-  /* ================= DATA: 130 WEEKLY ASSESSMENT QUESTIONS (ORDERED BY LESSON) ================= */
+  /* ================= DATA: MINISTRY WEEKLY EVALUATIONS (WEEKS 1–11 ORDERED BY LESSON) ================= */
   const TOPIC_NAMES = {
-    L1: "Lesson 1 & 2: Computational Thinking & Flowcharts",
-    L2: "Lesson 3: Algorithms, Conditions & Loops",
-    L3: "Lesson 4: Python Strings & Indexing",
-    L4: "Lesson 5: Python Lists & Methods",
-    L5: "Lesson 6: Python Functions",
-    L6: "Lesson 7: Error Handling (try...except)",
-    L7: "Lesson 8 & 9: AI, ML & Linear Models"
+    L1: "Week 1 & 2: Problem Solving, Computational Thinking & Flowcharts",
+    L2: "Week 3 & 6: Algorithms, Conditions & Loops",
+    L3: "Week 4: Python Strings & Indexing",
+    L4: "Week 5: Python Lists & Methods",
+    L5: "Week 7: Functions with Parameters in Python",
+    L6: "Week 8 & 9: Handling User Input Errors (try...except)",
+    L7: "Week 10 & 11: Making Predictions Using AI & Linear Models"
   };
 
   const TF_DATA = [
-    // L1: Computational Thinking & Flowcharts
-    { topic: "L1", q: "Computational thinking is an organized approach to thinking that helps us solve problems by mimicking how computers work.", ans: "True", exp: "صحيح: التفكير الحسابي هو أسلوب منظم يحاكي طريقة عمل الحاسوب لحل المشكلات." },
-    { topic: "L1", q: "When identifying the inputs and outputs for a problem, we utilize the skill of abstraction.", ans: "True", exp: "صحيح: التجريد (Abstraction) يركز على المدخلات والمخرجات الأساسية ويتجاهل التفاصيل غير الضرورية." },
-    { topic: "L1", q: "Problem-solving steps are completely separate and unrelated to computational thinking steps.", ans: "False", exp: "خطأ: خطوات حل المشكلات مترابطة وتعتمد مباشرةً على مهارات التفكير الحسابي." },
-    { topic: "L1", q: "The int() function can automatically convert Arabic text like the word 'five' into the integer 5 without errors.", ans: "False", exp: "خطأ: دالة int() تحول النصوص الرقمية فقط مثل '5'، أما الكلمات فتسبب خطأ ValueError." },
-    { topic: "L1", q: "To display results and outputs on the screen, the input() function is used.", ans: "False", exp: "خطأ: دالة print() هي المسؤولة عن عرض المخرجات، بينما input() لاستقبال المدخلات." },
-    { topic: "L1", q: "It is preferable to use the int data type instead of float when calculating averages to avoid losing precision if the result is a decimal.", ans: "False", exp: "خطأ: يُفضل استخدام float لحساب المتوسطات لأن الناتج غالباً ما يحتوي على كسور عشرية." },
-    { topic: "L1", q: "In the example of adding two numbers, abstraction means paying attention to the window color and font type used in the program.", ans: "False", exp: "خطأ: التجريد يعني تجاهل التفاصيل الشكلية مثل لون النافذة ونوع الخط والتركيز على العملية الحسابية." },
-    { topic: "L1", q: "The oval shape in a flowchart represents input and output operations.", ans: "False", exp: "خطأ: الشكل البيضاوي (Oval) يمثل البداية والنهاية (Start/End)، أما متوازي الأضلاع فللمدخلات والمخرجات." },
-    { topic: "L1", q: "The rectangle shape in a flowchart represents arithmetic operations or fixed steps.", ans: "True", exp: "صحيح: المستطيل (Rectangle) يُستخدم لعمليات المعالجة والعمليات الحسابية." },
-    // L2: Algorithms, Conditions & Loops
-    { topic: "L2", q: "Algorithm design refers to setting specific, logically ordered steps to solve a problem.", ans: "True", exp: "صحيح: الخوارزمية هي مجموعة خطوات منطقية ومرتبة لحل المشكلة." },
-    { topic: "L2", q: "If the remainder of dividing a number by 2 equals zero, it means the number is odd.", ans: "False", exp: "خطأ: إذا كان باقي القسمة على 2 يساوي صفر (num % 2 == 0) فالعدد زوجي (Even) وليس فردياً." },
+    // Week 1 & 2: Problem Solving & Flowcharts
+    { topic: "L1", q: "[Week 1] Program validation testing involves documenting all the steps taken to solve a problem.", ans: "False", exp: "خطأ: اختبار صحة البرنامج (Program Testing) هو التأكد من خلو البرنامج من الأخطاء، أما التوثيق (Documentation) فهو تسجيل الخطوات." },
+    { topic: "L1", q: "[Week 1] Problem solving consists of the steps, activities, and processes that should be carried out to reach an outcome.", ans: "True", exp: "صحيح: حل المشكلة هو الخطوات والأنشطة والعمليات للوصول إلى هدف أو ناتج محدد." },
+    { topic: "L1", q: "[Week 1] A set of procedures arranged logically to solve a specific problem is called an algorithm.", ans: "True", exp: "صحيح: الخوارزمية (Algorithm) هي مجموعة إجراءات مرتبة منطقياً لحل مشكلة محددة." },
+    { topic: "L1", q: "[Week 1] Program code is a schematic representation that uses standard shapes to illustrate the sequence of operations for solving a problem.", ans: "False", exp: "خطأ: التمثيل التخطيطي بالأشكال القياسية يُسمى خريطة التدفق (Flowchart) وليس الكود البرمجي." },
+    { topic: "L1", q: "[Week 1] A problem is a goal or desired outcome to be achieved.", ans: "True", exp: "صحيح: المشكلة هي هدف أو ناتج مطلوب الوصول إليه من خلال اتباع خطوات محددة." },
+    { topic: "L1", q: "[Week 1] Program documentation is a set of procedures arranged logically to solve a specific problem.", ans: "False", exp: "خطأ: هذا تعريف الخوارزمية (Algorithm)، أما التوثيق فهو كتابة كل الخطوات التي اتُخذت لحل المشكلة." },
+    { topic: "L1", q: "[Week 2] The Diamond symbol is used to represent the decision-making process in flowcharts.", ans: "True", exp: "صحيح: شكل المعين (Diamond) يُستخدم لاتخاذ القرار أو المقارنة في خرائط التدفق." },
+    { topic: "L1", q: "[Week 2] The Terminal (Oval) symbol is used to represent the beginning and end of a flowchart.", ans: "True", exp: "صحيح: الشكل البيضاوي (Terminal) يمثل البداية والنهاية." },
+    { topic: "L1", q: "[Week 2] The rectangle symbol is used to represent a data entry operation.", ans: "False", exp: "خطأ: المستطيل للمعالجة والعمليات الحسابية، أما إدخال البيانات فيستخدم متوازي الأضلاع." },
+    { topic: "L1", q: "[Week 2] Flowcharts are a schematic representation that uses standardized shapes to illustrate the sequence of steps in solving a problem.", ans: "True", exp: "صحيح: تعريف خرائط التدفق." },
+    { topic: "L1", q: "[Week 2] Flowcharts help in better documenting the program, especially if the program is complex.", ans: "True", exp: "صحيح: خرائط التدفق تسهل فهم وتوثيق البرامج المعقدة." },
+    { topic: "L1", q: "[Week 2] Flow lines (arrows) are used in performing calculations.", ans: "False", exp: "خطأ: خطوط الاتجاه (Flow lines) تحدد اتجاه سير الخطوات، أما العمليات الحسابية فتُكتب داخل المستطيل." },
+    { topic: "L1", q: "[Week 3] The oval shape in a flowchart represents input and output operations.", ans: "False", exp: "خطأ: الشكل البيضاوي للبداية والنهاية، ومتوازي الأضلاع للإدخال والإخراج." },
+    { topic: "L1", q: "[Week 3] In a flowchart, the rectangle represents arithmetic operations or fixed steps.", ans: "True", exp: "صحيح: المستطيل يمثل العمليات الحسابية أو الخطوات الثابتة." },
+    // Week 3 & 6: Algorithms & Python Basics
+    { topic: "L2", q: "[Week 3] An algorithm that relies on examining list elements to locate a specific element is a sorting algorithm.", ans: "False", exp: "خطأ: البحث عن عنصر محدد في قائمة هو خوارزمية بحث (Search algorithm) وليس فرزاً." },
+    { topic: "L2", q: "Computational thinking is an organized approach to thinking that helps us solve problems by mimicking how computers work.", ans: "True", exp: "صحيح: التفكير الحسابي يحاكي طريقة عمل الحاسوب لحل المشكلات." },
+    { topic: "L2", q: "When identifying the inputs and outputs for a problem, we utilize the skill of abstraction.", ans: "True", exp: "صحيح: التجريد يركز على المدخلات والمخرجات الأساسية ويتجاهل التفاصيل غير الضرورية." },
+    { topic: "L2", q: "The int() function can automatically convert Arabic text like the word 'five' into the integer 5 without errors.", ans: "False", exp: "خطأ: int() تحول النصوص الرقمية فقط مثل '5' وتسبب ValueError مع الكلمات." },
+    { topic: "L2", q: "If the remainder of dividing a number by 2 equals zero, it means the number is odd.", ans: "False", exp: "خطأ: باقي القسمة على 2 يساوي صفر معناه أن العدد زوجي (Even)." },
+    { topic: "L2", q: "To display results and outputs on the screen, the input() function is used.", ans: "False", exp: "خطأ: دالة print() لعرض المخرجات، ودالة input() لإدخال البيانات." },
     { topic: "L2", q: "The code block written under else is always executed regardless of whether the condition in the if statement is true or false.", ans: "False", exp: "خطأ: الكود تحت else يُنفذ فقط عندما يكون شرط if غير محقق (False)." },
-    { topic: "L2", q: "To repeat the execution of a code block a specific number of times to simplify the solution, the for loop is used.", ans: "True", exp: "صحيح: حلقة for تُستخدم لتكرار تنفيذ الكود عدداً محدداً من المرات." },
-    { topic: "L2", q: "In Python, the == operator is used to test equality between two values in conditional statements.", ans: "True", exp: "صحيح: علامة == للمقارنة واختبار التساوي، بينما = للتخصيص." },
-    { topic: "L2", q: "An algorithm that relies on checking elements of a list to locate a specific element is called a Sorting algorithm.", ans: "False", exp: "خطأ: البحث عن عنصر محدد في قائمة يُسمى خوارزمية بحث (Search algorithm) وليس فرزاً (Sorting)." }
+    { topic: "L2", q: "It is preferable to use the int data type instead of float when calculating averages to avoid losing precision if the result is a decimal.", ans: "False", exp: "خطأ: يُفضل float لحساب المتوسطات للحفاظ على الكسور العشرية." },
+    { topic: "L2", q: "To repeat the execution of a code block a specific number of times to simplify the solution, the for loop is used.", ans: "True", exp: "صحيح: حلقة for للتكرار عدداً محدداً من المرات." },
+    { topic: "L2", q: "In Python, the == operator is used to test equality between two values in conditional statements.", ans: "True", exp: "صحيح: == للمقارنة واختبار التساوي." }
   ];
 
   const MCQ_DATA = [
-    // L1 & L2: Algorithms, Conditions & Loops
-    { topic: "L2", q: "When setting specific, logically ordered steps to reach a solution for a specific problem, we are performing the process of:", opts: ["Algorithm design", "Abstraction", "Input identification", "Converting the solution into code"], ans: 0, exp: "تصميم الخوارزمية (Algorithm design) هو وضع خطوات منطقية مرتبة للحل." },
-    { topic: "L2", q: "When solving the problem of determining whether a student passed or failed based on 3 grades, what is the logical first step in designing the algorithm?", opts: ["Calculate the total sum immediately", "Compare with the passing grade", "Input the three grades", "Print the result"], ans: 2, exp: "أول خطوة منطقية هي إدخال الدرجات الثلاث (Input the three grades) قبل حسابها أو مقارنتها." },
-    { topic: "L2", q: "In the code statement if num % 2 == 0:, what does the % symbol represent mathematically?", opts: ["Percentage", "Long division", "Modulus (Remainder of division)", "Repeated multiplication"], ans: 2, exp: "علامة % في بايثون تُسمى Modulus وتُرجع باقي القسمة." },
-    { topic: "L2", q: "In the code expression sum += i, what does this operation mean programmatically?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "المعامل += يضيف قيمة i إلى القيمة الحالية للمتغير sum." },
-    { topic: "L2", q: "In the code (sum += i), what does this operation mean in programming?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "اختصار لعملية الجمع التراكمي sum = sum + i." },
-    { topic: "L2", q: "What is the correct result of executing the following code?", code: 'num = 4\nif num % 2 == 0;\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Syntax / Program Error", "Prints nothing"], ans: 2, exp: "يوجد خطأ صياغة (Syntax Error) بسبب وضع فاصلة منقوطة (;) بدلاً من نقطتين رأسيتين (:) في نهاية جملة if." },
-    { topic: "L2", q: "What is the correct output of the following code?", code: 'num = 50\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "Prints nothing"], ans: 1, exp: "العدد 50 يقبل القسمة على 2 بدون باقٍ، لذا يطبع Even." },
+    // Week 1 & 2: Problem Solving & Flowcharts
+    { topic: "L1", q: "[Week 1] The steps, activities, and processes that must be undertaken to achieve a goal or outcome are called:", opts: ["Problem identification", "Algorithm", "Problem solving", "Flowchart"], ans: 2, exp: "حل المشكلة (Problem solving) هو الخطوات والأنشطة للوصول إلى الهدف." },
+    { topic: "L1", q: "[Week 1] The problem-solving approach involves several terms, and the term used to describe 'preparing a glass of juice' is:", opts: ["Flowchart", "Algorithm", "Problem", "Code"], ans: 2, exp: "إعداد كوب عصير يمثل 'المشكلة' (Problem) المطلوب تحقيقها كهدف." },
+    { topic: "L1", q: "[Week 2] When drawing flowcharts, we use:", opts: ["Standard shapes and lines", "All geometric symbols", "One geometric shape", "Circles only"], ans: 0, exp: "نستخدم أشكالاً قياسية وخطوط اتجاه (Standard shapes and lines)." },
+    { topic: "L1", q: "[Week 2] A diagrammatic representation that uses standard shapes to illustrate the sequence of operations for solving a problem is called:", opts: ["A problem", "An algorithm", "Flowcharts", "Code"], ans: 2, exp: "خرائط التدفق (Flowcharts) هي التمثيل التخطيطي بالأشكال القياسية." },
+    { topic: "L1", q: "[Week 6] What is the scientific term for focusing on important information and excluding unnecessary details?", opts: ["Algorithm", "Problem analysis", "Pattern recognition", "Abstraction"], ans: 3, exp: "التجريد (Abstraction) هو التركيز على المعلومات المهمة واستبعاد التفاصيل غير الضرورية." },
 
-    // L3: Python Strings
-    { topic: "L3", q: "Which of the following data representations is considered a string in Python?", opts: ["[1,2,3]", '"Hello"', "{1, 2, 3}", "(1, 2, 3)"], ans: 1, exp: "النصوص (Strings) في بايثون تُكتب بين علامتي تنصيص مثل \"Hello\"." },
-    { topic: "L3", q: "What is the output of executing the code:", code: 'text = "Hello"\nprint(len(text))', opts: ["4", "5", "6", "Program Error"], ans: 1, exp: "كلمة 'Hello' تتكون من 5 أحرف، ودالة len() تحسب عدد الأحرف." },
-    { topic: "L3", q: "What is the output of:", code: 'print("h" in "hello")', opts: ["True", "False", "hhello", "Program Error"], ans: 0, exp: "الحرف 'h' (صغير) موجود في بداية كلمة 'hello' لذلك الناتج True." },
-    { topic: "L3", q: "What is the expected output of the following code:", code: 'txt = "Python"\nprint(txt[1])', opts: ["p", "y", "Python", "n"], ans: 1, exp: "الفهرسة تبدأ من 0 ('P')، لذا الفهرس [1] يطبع الحرف الثاني وهو 'y'." },
+    // Week 3 & 6: Algorithms, Conditions & Loops
+    { topic: "L2", q: "[Week 3] What is the correct output of the following code?", code: 'num = 4\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "It prints nothing"], ans: 1, exp: "باقي قسمة 4 على 2 يساوي 0، فيطبع Even." },
+    { topic: "L2", q: "[Week 6] What is the correct output of the following code?", code: 'num = 50\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "Prints nothing"], ans: 1, exp: "العدد 50 زوجي ويقبل القسمة على 2 بدون باقٍ، لذا يطبع Even." },
+    { topic: "L2", q: "[Week 6] In the code (sum += i), what does this operation mean in programming?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "اختصار لعملية الجمع التراكمي sum = sum + i." },
 
-    // L4: Python Lists
-    { topic: "L4", q: "Which of the following statements is the correct syntax to create a List in Python?", opts: ['names ("Ahmed", "Ali")', 'names = ["Ahmed", "Ali"]', 'names = {"Ahmed", "Ali"}', 'names = <"Ahmed", "Ali">'], ans: 1, exp: "القوائم (Lists) تُنشأ باستخدام الأقواس المربعة [ ]." },
-    { topic: "L4", q: "Which function is used to add an element to the end of a List in Python?", opts: ["add()", "append()", "insert()", "push()"], ans: 1, exp: "دالة append() تضيف العنصر إلى نهاية القائمة." },
-    { topic: "L4", q: "What is the function used to add an element to the end of a list?", opts: ["add()", "append()", "insert()", "push()"], ans: 1, exp: "append() هي الدالة المخصصة للإضافة في نهاية القائمة." },
-    { topic: "L4", q: "What is the expected output of the following code:", code: 'names = ["Ahmed", "Ali", "Sara"]\nnames.remove("Ali")\nprint(names)', opts: ["['Ahmed', 'Ali', 'Sara']", "['Ahmed', 'Sara']", "['Ali', 'Sara']", "Error"], ans: 1, exp: "دالة remove('Ali') تحذف العنصر 'Ali' فيتبقى ['Ahmed', 'Sara']." },
-    { topic: "L4", q: "What is the expected output of the following code:", code: 'numbers = [10, 20, 30, 40]\nprint(numbers[2])', opts: ["10", "20", "30", "40"], ans: 2, exp: "الفهرس 0 هو 10، والفهرس 1 هو 20، والفهرس 2 هو 30." },
-    { topic: "L4", q: "What is the expected output of the following code:", code: 'print(len([1, 6, 3, 0]))', opts: ["10", "4", "1630", "3"], ans: 1, exp: "القائمة تحتوي على 4 عناصر، ودالة len() تُرجع عدد العناصر وهو 4." },
-    { topic: "L4", q: "What is the expected output of the following code:", code: 'print(len([1, 2, 3, 4]))', opts: ["3", "4", "5", "Error"], ans: 1, exp: "القائمة تضم 4 عناصر." },
+    // Week 4: Python Strings
+    { topic: "L3", q: "[Week 4] What is the output of executing the following code?", code: 'text = "Hello"\nprint(len(text))', opts: ["4", "5", "6", "Program error"], ans: 1, exp: "كلمة 'Hello' تتكون من 5 أحرف." },
+    { topic: "L3", q: "[Week 4] What is the output of executing the following code?", code: 'print("h" in "hello")', opts: ["True", "False", "h", "Program error"], ans: 0, exp: "الحرف 'h' موجود في 'hello' فيطبع True." },
+    { topic: "L3", q: "[Week 4] What is the output of the following code?", code: 'txt = "Python"\nprint(txt[1])', opts: ["P", "y", "Python", "N"], ans: 1, exp: "الفهرس [1] يشير إلى الحرف الثاني وهو 'y'." },
+    { topic: "L3", q: "[Week 4] Which of the following is a string?", opts: ["[1, 2, 3]", '"Hello"', "{1, 2, 3}", "(1, 2, 3)"], ans: 1, exp: "النصوص تُكتب بين علامتي تنصيص مثل \"Hello\"." },
 
-    // L5: Python Functions
-    { topic: "L5", q: "Which keyword is used to define a function in Python?", opts: ["Function", "define", "def", "func"], ans: 2, exp: "الكلمة المحجوزة def تُستخدم لتعريف الدوال في بايثون." },
-    { topic: "L5", q: "What is the difference between print() and return() inside the function?", opts: ["print() displays the value on the screen, while return() returns the value to the variable that receives it.", "print() is faster than return()", "There is no difference", "return() displays the value on the screen only."], ans: 0, exp: "print تطبع على الشاشة فقط، بينما return تُعيد القيمة للبرنامج لاستخدامها وتخزينها في متغير." },
-    { topic: "L5", q: "In calling the function add_numbers(3, 5), what are the values 3 and 5 called?", opts: ["Parameters", "Arguments", "Variables", "Constants"], ans: 1, exp: "القيم الفعلية المُمررة عند استدعاء الدالة تُسمى Arguments." },
-    { topic: "L5", q: "Which of the following represents the main benefit of using functions with parameters?", opts: ["Making the program contain more lines", "Creating only global variables", "Avoiding code repetition, organizing the program and making it reusable", "Eliminating the need to use variables"], ans: 2, exp: "الدوال تمنع تكرار الكود وتنظم البرنامج وتجعل الكود قابلاً لإعادة الاستخدام." },
+    // Week 5 & 6: Python Lists
+    { topic: "L4", q: "[Week 4] What is the output of the following code?", code: 'print(len([1, 6, 3, 0]))', opts: ["10", "4", "1630", "3"], ans: 1, exp: "القائمة تحتوي على 4 عناصر." },
+    { topic: "L4", q: "[Week 5] Which of the following statements is correct for creating a list in Python?", opts: ['names = ("Ahmed", "Ali")', 'names = ["Ahmed", "Ali"]', 'names = {"Ahmed", "Ali"}', 'names = <"Ahmed", "Ali">'], ans: 1, exp: "القوائم في بايثون تُنشأ بالأقواس المربعة [ ]." },
+    { topic: "L4", q: "[Week 5 & 6] What is the function used to add an element to the end of the list?", opts: ["add()", "append()", "insert()", "push()"], ans: 1, exp: "دالة append() تضيف العنصر في نهاية القائمة." },
+    { topic: "L4", q: "[Week 5] What is the output of the following code?", code: 'names = ["Ahmed", "Ali", "Sara"]\nnames.remove("Ali")\nprint(names)', opts: ["['Ahmed', 'Ali', 'Sara']", "['Ahmed', 'Sara']", "['Ali', 'Sara']", "Error"], ans: 1, exp: "يتم حذف 'Ali' من القائمة فيتبقى ['Ahmed', 'Sara']." },
+    { topic: "L4", q: "[Week 5] What is the output of the following code?", code: 'numbers = [10, 20, 30, 40]\nprint(numbers[2])', opts: ["10", "20", "30", "40"], ans: 2, exp: "الفهرس 0 هو 10، الفهرس 1 هو 20، الفهرس 2 هو 30." },
+    { topic: "L4", q: "[Week 5] What is the output of the following code?", code: 'print(len([1, 2, 3, 4]))', opts: ["3", "4", "5", "Error"], ans: 1, exp: "عدد عناصر القائمة هو 4." },
 
-    // L6: Error Handling (try...except)
-    { topic: "L6", q: "What are the two keywords used for error handling in Python?", opts: ["if, else", "for, while", "try, except", "def, return"], ans: 2, exp: "تُستخدم try و except لاصطياد الأخطاء ومعالجتها دون توقف البرنامج." },
-    { topic: "L6", q: "What is the primary purpose of using the try and except code blocks?", opts: ["To speed up program execution", "To prevent the program from stopping when an error occurs and to provide an appropriate message", "To create new variables", "To delete files"], ans: 1, exp: "منع انهيار البرنامج المفاجئ عند حدوث خطأ وعرض رسالة مناسبة للمستخدم." },
-    { topic: "L6", q: "What does break do in code that combines while and try?", opts: ["Stops the entire program", "Moves to except", "Exits the while loop when the input is successful", "Repeats the loop"], ans: 2, exp: "تُنهي جملة break حلقة التكرار while فور نجاح المستخدم في إدخال بيانات صحيحة." },
-    { topic: "L6", q: "What is the expected output of the following code?", code: 'try:\n    result = 10 / 0\n    print(result)\nexcept:\n    print("Cannot divide!")', opts: ["Cannot divide!", "0", "result = 10", "An error occurs and the program stops"], ans: 0, exp: "القسمة على صفر تسبب خطأ، فينتقل التنفيذ مباشرةً إلى except ويطبع Cannot divide!" },
-    { topic: "L6", q: "What is the expected output of the following code?", code: 'try:\n    x = int("abc")\nexcept:\n    print("Wrong input !")', opts: ["Wrong input !", "50", "100", "An error occurs and the program stops"], ans: 0, exp: "تحويل النص 'abc' إلى رقم يسبب ValueError فيُنفذ جزء except ويطبع Wrong input !" },
-    { topic: "L6", q: "What is the expected output of the following code?", code: 'try:\n    num1 = int("10")\n    num2 = int("2")\n    print(num1 / num2)\nexcept:\n    print("Error")', opts: ["Error", "5.0", "10 / 2", "2"], ans: 1, exp: "لا يوجد أي خطأ في الكود، وناتج قسمة 10 / 2 في بايثون هو عدد عشري 5.0." },
-    { topic: "L6", q: "What is the expected output of the following code if the user enters 0?", code: 'try:\n    num = int(input("Enter: "))\n    result = 100 / num\n    print(result)\nexcept ValueError:\n    print("Enter numbers only!")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero!")', opts: ["100", "Enter numbers only!", "Cannot divide by zero!", "0"], ans: 2, exp: "إدخال 0 يسبب خطأ ZeroDivisionError فيُنفذ البلوك الخاص به." },
-    { topic: "L6", q: "In the following code, what message appears if the user enters 'abc'?", code: 'try:\n    age = int(input("Enter age: "))\n    print("Next year: ", age + 1)\nexcept ValueError:\n    print("Please enter a valid number! ")\nexcept:\n    print("Unknown error!")', opts: ["Next year: abc1", "Unknown error!", "Please enter a valid number!", "The program stops without a message"], ans: 2, exp: "إدخال نص غير رقمي يطلق استثناء ValueError المحدد." },
+    // Week 7: Python Functions
+    { topic: "L5", q: "[Week 7] Which keyword is used to define a function in Python?", opts: ["Function", "define", "def", "func"], ans: 2, exp: "الكلمة المحجوزة def لتعريف الدوال." },
+    { topic: "L5", q: "[Week 7] What is the difference between 'print' and 'return' inside a function?", opts: ["'print' only displays the value on the screen, whereas 'return' returns the value so it can be used or stored in a variable.", "'print' is faster than 'return'.", "There is no difference between them.", "'return' only displays the value on the screen."], ans: 0, exp: "print تعرض القيمة فقط، بينما return تُعيد القيمة لتخزينها في متغير." },
+    { topic: "L5", q: "[Week 7] In the call add_numbers(3, 5), what are the values 3 and 5 called?", opts: ["Parameters", "Arguments", "Variables", "Constants"], ans: 1, exp: "القيم الفعلية المُمررة عند الاستدعاء تُسمى Arguments." },
+    { topic: "L5", q: "[Week 7] Which of the following statements represents the main benefit of using functions with parameters?", opts: ["Increasing the number of lines in a program.", "Creating only global variables.", "Avoid code repetition, organize the program, and make it reusable.", "Eliminating the need to use variables."], ans: 2, exp: "تجنب تكرار الكود وتنظيم البرنامج وإعادة استخدامه." },
 
-    // L7: AI, Machine Learning & Linear Models
-    { topic: "L7", q: "What is the correct definition of an artificial intelligence (machine learning) model?", opts: ["A program that always produces the same result.", "A set of fixed instructions.", "A system that learns from data and uses what it has learned to predict new outcomes.", "An electronic calculator."], ans: 2, exp: "نموذج الذكاء الاصطناعي يتعلم الأنماط من البيانات التاريخية للتنبؤ بنتائج جديدة." },
-    { topic: "L7", q: "Which of the following examples represents 'historical data' (past data) that can be used for prediction?", opts: ["Weather forecasts for the coming week.", "A student's grades over the past few months.", "Names of new students.", "The colors of pens in a classroom."], ans: 1, exp: "الدرجات السابقة للطالب هي بيانات تاريخية فعلية يمكن التدريب عليها للتنبؤ بمستواه." },
-    { topic: "L7", q: "What is a 'pattern' in the context of artificial intelligence?", opts: ["An aesthetically pleasing program design.", "A recurring rule or relationship within data.", "A new programming language.", "A type of file format."], ans: 1, exp: "النمط (Pattern) هو علاقة أو قاعدة متكررة داخل البيانات يكتشفها النموذج." },
-    { topic: "L7", q: "Which of the following examples represents traditional rule-based programming?", opts: ["A program that learns from images of cats and dogs.", "A calculator that adds two numbers based on fixed instructions.", "A system that predicts stock prices.", "A program that recognizes handwriting."], ans: 1, exp: "الآلة الحاسبة تعتمد على قواعد وتعليمات برمجية ثابتة ومباشرة." },
-    { topic: "L7", q: "Which of the following examples represents an artificial intelligence model?", opts: ["A program that prints 'Hello World.'", "A simple calculator.", "A system that predicts a student's score based on study hours.", "A program that adds two matrices."], ans: 2, exp: "التنبؤ بالدرجات بناءً على ساعات المذاكرة يعتمد على التعلم من البيانات." },
-    { topic: "L7", q: "In the equation y = 10x + 40, what is the value of b (the bias/constant term)?", opts: ["10", "x", "40", "y"], ans: 2, exp: "في المعادلة الخطية y = wx + b، الحد الثابت b هو 40." },
-    { topic: "L7", q: "What is the meaning of the value w = 10 in a linear model?", opts: ["The student starts with 10 points.", "Each hour of study increases the score by 10 points.", "The student studies for 10 hours.", "The maximum score is 10."], ans: 1, exp: "الوزن w = 10 يمثل معدل التغير (كل ساعة مذاكرة إضافية تزيد الدرجة بمقدار 10 نقاط)." },
-    { topic: "L7", q: "If we want to adjust the model such that each hour of study corresponds to 8 points, with a base score of 20, what is the correct equation?", opts: ["y = 20x + 8", "Y = 8 + 20x", "Y = 8x + 20", "y = 28x"], ans: 2, exp: "الوزن w = 8 والحد الثابت b = 20، فتكون المعادلة Y = 8x + 20." }
+    // Week 8 & 9: Error Handling (try...except)
+    { topic: "L6", q: "[Week 8] What are the two keywords used for error handling in Python?", opts: ["else and if", "while and for", "except and try", "return and def"], ans: 2, exp: "تُستخدم try و except لمعالجة الأخطاء في بايثون." },
+    { topic: "L6", q: "[Week 8] What is the main purpose of using 'try' and 'except' code blocks?", opts: ["To speed up program execution.", "To prevent the program from stopping when an error occurs and to provide an appropriate message.", "To create new variables.", "To repeat code multiple times."], ans: 1, exp: "منع توقف البرنامج عند حدوث خطأ وعرض رسالة مناسبة." },
+    { topic: "L6", q: "[Week 8] What is the expected result of the following code?", code: 'try:\n    result = 10 / 0\n    print(result)\nexcept:\n    print("Cannot divide!")', opts: ["Cannot divide!", "0", "result = 10", "An error occurs and the program stops"], ans: 0, exp: "القسمة على صفر تسبب خطأ فينتقل التنفيذ إلى except ويطبع Cannot divide!" },
+    { topic: "L6", q: "[Week 8] What is the expected result of the following code?", code: 'try:\n    num = int("50")\n    print(num * 2)\nexcept ValueError:\n    print("Wrong input!")', opts: ["Wrong input!", "50", "100", "An error occurs and the program stops"], ans: 2, exp: "النص '50' رقمي صحيح، فيتحول إلى 50 ويضرب في 2 ليطبع 100." },
+    { topic: "L6", q: "[Week 9] What does break do in code that combines while and try?", opts: ["Stops the entire program", "Moves to except", "Exits the while loop when the input is successful", "Repeats the loop"], ans: 2, exp: "تُخرج break من حلقة while عند نجاح الإدخال." },
+    { topic: "L6", q: "[Week 9] What is the expected output of the following code?", code: 'try:\n    num1 = int("10")\n    num2 = int("2")\n    print(num1 / num2)\nexcept:\n    print("Error")', opts: ["Error", "5.0", "10 / 2", "20"], ans: 1, exp: "ناتج القسمة 10 / 2 في بايثون هو 5.0." },
+    { topic: "L6", q: "[Week 9] What is the expected output of the following code if the user enters 0?", code: 'try:\n    num = int(input("Enter: "))\n    result = 100 / num\n    print(result)\nexcept ValueError:\n    print("Enter numbers only!")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero!")', opts: ["100", "Enter numbers only!", "Cannot divide by zero!", "0"], ans: 2, exp: "إدخال 0 يسبب ZeroDivisionError." },
+    { topic: "L6", q: "[Week 9] In the following code, what message appears if the user enters 'abc'?", code: 'try:\n    age = int(input("Enter age: "))\n    print("Next year: ", age + 1)\nexcept ValueError:\n    print("Please enter a valid number! ")\nexcept:\n    print("Unknown error!")', opts: ["Next year: abc1", "Unknown error!", "Please enter a valid number!", "The program stops without a message"], ans: 2, exp: "إدخال نص غير رقمي يطلق استثناء ValueError." },
+
+    // Week 10 & 11: AI Predictions & Linear Models
+    { topic: "L7", q: "[Week 10] What is the correct definition of an artificial intelligence (machine learning) model?", opts: ["A program that always produces the same result.", "A set of fixed instructions.", "A system that learns from data and uses what it has learned to predict new outcomes.", "An electronic calculator."], ans: 2, exp: "نظام يتعلم من البيانات التاريخية للتنبؤ بنتائج جديدة." },
+    { topic: "L7", q: "[Week 10] Which of the following examples represents 'historical data' that can be used for making predictions?", opts: ["Weather forecasts for the coming week.", "A student's grades over the past few months.", "Names of new students.", "Colors of pens in the classroom."], ans: 1, exp: "درجات الطالب خلال الأشهر الماضية بيانات تاريخية فعلية." },
+    { topic: "L7", q: "[Week 10] What is a 'pattern' in the context of artificial intelligence?", opts: ["An attractive design for a program.", "A recurring rule or relationship within data.", "A new programming language.", "A type of file."], ans: 1, exp: "النمط (Pattern) هو قاعدة أو علاقة متكررة داخل البيانات." },
+    { topic: "L7", q: "[Week 10] In the equation y = 10x + 40, what is the value of b (the intercept/constant term)?", opts: ["10", "x", "40", "y"], ans: 2, exp: "الحد الثابت b هو 40." },
+    { topic: "L7", q: "[Week 11] What does the value w = 10 mean in the linear model?", opts: ["The student starts with 10 points.", "Each hour of study increases the score by 10 points.", "The student studies for 10 hours.", "The maximum score is 10."], ans: 1, exp: "كل ساعة مذاكرة إضافية تزيد الدرجة بمقدار 10 نقاط." },
+    { topic: "L7", q: "[Week 11] Which of the following examples represents traditional (rule-based) programming?", opts: ["A program that learns from images of cats and dogs.", "A calculator that adds two numbers based on fixed instructions.", "A system that predicts stock prices.", "A program that recognizes handwriting."], ans: 1, exp: "الآلة الحاسبة تعمل بتعليمات ثابتة ومحددة مسبقاً." },
+    { topic: "L7", q: "[Week 11] Which of the following examples represents an artificial intelligence model?", opts: ["A program that prints 'Hello World.'", "A simple calculator.", "A system that predicts a student's grades based on hours of study.", "A program that combines two arrays."], ans: 2, exp: "التنبؤ بدرجات الطالب بناءً على ساعات المذاكرة نموذج ذكاء اصطناعي." },
+    { topic: "L7", q: "[Week 11] If we want to adjust the model so that each hour of study corresponds to 8 points, with a base score of 20, what is the correct equation?", opts: ["y = 20x + 8", "y = 8 + 20x", "y = 8x + 20", "y = 28x"], ans: 2, exp: "الوزن w = 8 والحد الثابت b = 20، فتصبح المعادلة y = 8x + 20." }
   ];
 
   const ESSAY_DATA = [
-    // L1: Computational Thinking, Data Types & Flowcharts
-    { topic: "L1", q: "Define computational thinking?", ans: "Computational thinking is an organized problem-solving approach that breaks complex problems down into logical steps that a computer or human can execute." },
-    { topic: "L1", q: "State the basic steps of computational thinking skills when facing a new problem?", ans: "1. Decomposition (breaking the problem down)\n2. Pattern Recognition (finding similarities)\n3. Abstraction (focusing on key details)\n4. Algorithm Design (writing step-by-step instructions)" },
-    { topic: "L1", q: "What is the primary function of the Decision shape (Diamond symbol) in flowcharts?", ans: "It represents a condition or question with two possible branches (Yes/True or No/False) to determine the next path of execution." },
-    { topic: "L1", q: "Explain why it is preferable to use the float data type instead of int when calculating an average.", ans: "Because dividing a sum by the count often produces a decimal remainder (e.g., 85.5), and int truncates the decimal part causing loss of accuracy." },
+    // Week 1 & 2: Problem Solving & Flowcharts
+    { topic: "L1", q: "[Week 1 Class Eval] Write the steps to solve a problem in order (Problem Solving Stages).", ans: "1. Problem Definition (تحديد المشكلة)\n2. Preparing the Solution Steps / Algorithm (إعداد خطوات الحل - الخوارزمية)\n3. Program Design (تصميم البرنامج على الكمبيوتر)\n4. Program Testing (اختبار صحة البرنامج وتصحيح الأخطاء)\n5. Program Documentation (توثيق البرنامج)" },
+    { topic: "L1", q: "[Week 2 Class Eval] Summarize the main symbols used in Flowchart design and their functions.", ans: "1. Terminal (Oval): Start and End of the flowchart.\n2. Input / Output (Parallelogram): Reading inputs (Read/Input) and displaying outputs (Print/Output).\n3. Process (Rectangle): Arithmetic operations and data processing.\n4. Decision (Diamond): Conditional comparisons with Yes/No branches.\n5. Flow Lines (Arrows): Show the direction of execution." },
+    { topic: "L1", q: "[Week 3 Homework] What is the primary function of the 'diamond' shape in flowcharts?", ans: "It represents a decision or condition (comparison) that branches into two paths (Yes/True or No/False)." },
+    { topic: "L1", q: "[Week 6 Test 1] Define computational thinking.", ans: "Computational thinking is an organized approach to thinking that helps us solve problems logically by breaking them down into steps that a computer or human can execute." },
+    { topic: "L1", q: "[Week 6 Test 1] What is meant by deep learning?", ans: "Deep Learning is a subset of Machine Learning that uses multi-layered artificial neural networks inspired by the human brain to learn from large amounts of data." },
+    { topic: "L1", q: "[Week 6 Test 2] State the basic steps of computational thinking skills when facing a new problem.", ans: "1. Decomposition (breaking the problem into smaller parts)\n2. Pattern Recognition (finding similarities)\n3. Abstraction (focusing on essential details)\n4. Algorithm Design (creating step-by-step instructions)" },
+    { topic: "L1", q: "[Week 6 Homework] Explain why it is preferable to use the float data type instead of int when calculating an average.", ans: "Because dividing a sum by the count often produces a decimal remainder (e.g., 85.5), and int removes the decimal part causing loss of accuracy." },
 
-    // L2: Algorithms, Conditions & Loops
-    { topic: "L2", q: "Define the term 'Algorithm', and briefly explain the purpose of using Sorting algorithms in programming?", ans: "Algorithm: A step-by-step set of logically ordered instructions to solve a specific problem.\nPurpose of Sorting Algorithms: To arrange data in a specific order (ascending or descending), making searching and data analysis much faster and easier." },
-    { topic: "L2", q: "Define 'algorithm,' and briefly explain the purpose of using sorting algorithms in programming?", ans: "An algorithm is a finite sequence of well-defined steps to solve a problem. Sorting algorithms organize data in order to speed up searching and reporting." },
-    { topic: "L2", q: "Explain the difference between Search algorithms and Sorting algorithms?", ans: "• Search Algorithms: Used to locate a specific element inside a collection or list.\n• Sorting Algorithms: Used to rearrange elements in a specific order (alphabetical or numerical)." },
-    { topic: "L2", q: "Write Python code for a sequential algorithm that takes the username as input and prints it preceded by the word 'Hello'?", ans: 'name = input("Enter your name: ")\nprint("Hello", name)' },
-    { topic: "L2", q: "Explain the operational concept of a conditional algorithm using an if statement to determine whether a number is positive or negative?", ans: "It checks a condition (e.g., if num > 0). If True, it prints 'Positive'; otherwise (else / elif num < 0), it prints 'Negative'." },
-    { topic: "L2", q: "Mention the characteristics of conditional algorithms and provide an illustrative example?", ans: "Characteristics: Depends on evaluating a Boolean condition (True/False), branches into different execution paths, and executes only one branch.\nExample: Checking if grade >= 50 to print 'Pass' or 'Fail'." },
-    { topic: "L2", q: "Explain how a Loop algorithm is executed to print the word 'Hello' five times in Python?", ans: 'Using a for loop with range(5):\nfor i in range(5):\n    print("Hello")\nThe loop repeats the print statement 5 times (for i = 0, 1, 2, 3, 4).' },
-    { topic: "L2", q: "Why is using a Loop better than manually writing statements multiple times in code?", ans: "It reduces code length, saves time, prevents human repetition errors, and makes the program easier to read and modify." },
-    { topic: "L2", q: "Compare traditional algorithms and Artificial Intelligence (AI) algorithms in terms of their nature of operation (fixed steps vs. learning from data)?", ans: "• Traditional Algorithms: Follow fixed, explicit rules written manually by a programmer (Input + Rules → Output).\n• AI Algorithms: Learn patterns automatically from historical data to make predictions or decisions without explicit step-by-step rules (Input + Data → Model/Rules)." },
-    { topic: "L2", q: "What is the difference between traditional algorithms and artificial intelligence algorithms?", ans: "Traditional algorithms follow static programmer-defined rules, whereas AI algorithms learn patterns dynamically from data and adapt to new inputs." },
+    // Week 3 & 6: Algorithms & Loops
+    { topic: "L2", q: "[Week 3 Test 1 & Week 6] Define 'algorithm' and briefly explain the purpose of using sorting algorithms in programming.", ans: "Algorithm: A step-by-step set of logically ordered instructions to solve a specific problem.\nPurpose of Sorting Algorithms: To arrange data in a specific order (ascending or descending), making searching and data analysis faster and easier." },
+    { topic: "L2", q: "[Week 3 Test 1] Write Python code for a sequential algorithm that takes a username as input and prints it preceded by the word 'Hello'.", ans: 'username = input("Enter your username: ")\nprint("Hello", username)' },
+    { topic: "L2", q: "[Week 3 Test 2 & Week 6] Compare traditional algorithms and artificial intelligence algorithms in terms of their mode of operation (fixed steps versus learning from data).", ans: "• Traditional Algorithms: Follow fixed, explicit steps written manually by a programmer (Input + Rules → Output).\n• AI Algorithms: Learn patterns automatically from historical data to make predictions or decisions without fixed manual rules." },
+    { topic: "L2", q: "[Week 3 Test 2] Explain the concept of a conditional algorithm using an 'IF' statement to determine whether a number is positive or negative.", ans: 'It checks a condition (if num > 0). If True, it prints "Positive"; otherwise (else / elif num < 0), it prints "Negative":\nnum = int(input("Enter a number: "))\nif num > 0:\n    print("Positive")\nelse:\n    print("Negative")' },
+    { topic: "L2", q: "[Week 3 Test 3] What is meant by the concept of 'Machine Learning'? Provide an illustrative example.", ans: "Machine Learning is a branch of AI that enables systems to learn from past data and improve their predictions without being explicitly programmed.\nExample: Predicting a student's exam score based on past study hours, or filtering spam emails." },
+    { topic: "L2", q: "[Week 3 Test 3] Explain how to implement a loop algorithm to print the word 'Hello' five times in Python.", ans: 'Using a for loop with range(5):\nfor i in range(5):\n    print("Hello")\nThe loop repeats the print statement 5 times.' },
+    { topic: "L2", q: "[Week 3 Class Eval] List the characteristics of conditional algorithms and provide an example.", ans: "Characteristics: Depends on evaluating a condition (True/False), branches into multiple paths, and executes only one branch.\nExample: Checking if grade >= 50 to print 'Pass' or 'Fail'." },
+    { topic: "L2", q: "[Week 3 Class Eval] Explain the difference between search algorithms and sorting algorithms.", ans: "• Search Algorithms: Locate a specific element inside a list or collection.\n• Sorting Algorithms: Rearrange elements in ascending or descending order." },
+    { topic: "L2", q: "[Week 3 Homework] Why is using a loop better than manually writing commands multiple times?", ans: "It saves time, reduces code size, avoids human repetition errors, and makes the code easier to read and maintain." },
 
-    // L3: Python Strings & Indexing
-    { topic: "L3", q: "Define a String in Python, and provide a code example?", ans: 'A String is a sequence of characters enclosed in single or double quotes.\nExample: message = "Welcome to Python"' },
-    { topic: "L3", q: "What are the key essential properties/characteristics of Strings in Python?", ans: "1. Ordered (each character has a specific index starting from 0).\n2. Immutable (cannot be changed directly after creation).\n3. Supports positive and negative indexing." },
-    { topic: "L3", q: "Explain how you can access the first and last characters of the string 'Python' using Indexing?", ans: 's = "Python"\nFirst character: s[0]  # Output: "P"\nLast character: s[5] or s[-1]  # Output: "n"' },
-    { topic: "L3", q: "How can you access the last character in a string using negative indexing in Python?", ans: 'Using index [-1], for example: word[-1]' },
-    { topic: "L3", q: "What is the fundamental difference between positive indexing and negative indexing in Python strings?", ans: "• Positive Indexing starts from the left (beginning) at index 0.\n• Negative Indexing starts from the right (end) at index -1." },
-    { topic: "L3", q: "What are the common uses of the len() function with strings? Provide an example?", ans: 'len() returns the total number of characters (including spaces) in a string.\nExample: len("Egypt") returns 5.' },
-    { topic: "L3", q: "How can you check whether a specific character exists inside a string using the in operator?", ans: 'Using the syntax: "char" in string_variable\nExample: print("a" in "Cairo")  # Output: True' },
-    { topic: "L3", q: "Write Python code to check whether the character 'e' exists in the word 'apple'?", ans: 'print("e" in "apple")  # Output: True' },
-    { topic: "L3", q: "Which function/method is used to convert text characters to uppercase letters in Python? Give an example?", ans: 'The .upper() method.\nExample: print("python".upper())  # Output: "PYTHON"' },
-    { topic: "L3", q: "Write a simple Python program using a for loop to print each character of the word 'Science' on a separate line?", ans: 'for ch in "Science":\n    print(ch)' },
-    { topic: "L3", q: "Write a simple Python program that uses a for loop to print each character in the word 'Egypt' on a separate line?", ans: 'for letter in "Egypt":\n    print(letter)' },
+    // Week 4: Python Strings
+    { topic: "L3", q: "[Week 4 Test 1] Define a string in Python and provide an example.", ans: 'A String is a sequence of characters enclosed within single or double quotes.\nExample: text = "Welcome to Python"' },
+    { topic: "L3", q: "[Week 4 Test 1] Explain how to access the first and last characters of the string 'Python' using indexing.", ans: 'txt = "Python"\nFirst character: txt[0]  # Output: "P"\nLast character: txt[5] or txt[-1]  # Output: "n"' },
+    { topic: "L3", q: "[Week 4 Test 2] What are the uses of the 'len()' function with strings? Provide an example.", ans: 'len() calculates the total number of characters (including spaces) in a string.\nExample: len("Egypt") returns 5.' },
+    { topic: "L3", q: "[Week 4 Test 2 & Week 6] How can you check for the presence of a specific character within a text using 'in'?", ans: 'Using the syntax: "char" in text_variable (returns True or False).\nExample: print("a" in "Cairo")  # Output: True' },
+    { topic: "L3", q: "[Week 4 Test 3] What are the important characteristics of strings in Python?", ans: "1. Ordered (each character has an index starting from 0).\n2. Immutable (cannot be changed directly after creation).\n3. Supports both positive and negative indexing." },
+    { topic: "L3", q: "[Week 4 Test 3] How can you access the last character of a string using negative indexing?", ans: 'Using index [-1], for example: txt[-1]' },
+    { topic: "L3", q: "[Week 4 Class Eval] Write code to check if the letter 'e' is present in the word 'apple'.", ans: 'print("e" in "apple")  # Output: True' },
+    { topic: "L3", q: "[Week 4 Class Eval] What is the difference between positive and negative indices in strings?", ans: "• Positive indexing starts from the left (first character) at index 0.\n• Negative indexing starts from the right (last character) at index -1." },
+    { topic: "L3", q: "[Week 4 Homework] Write a simple program using a 'for' loop to print each character of the word 'Science' on a separate line.", ans: 'for ch in "Science":\n    print(ch)' },
+    { topic: "L3", q: "[Week 4 Homework] What is the function that converts text to uppercase? Provide an example.", ans: 'The .upper() method.\nExample: print("python".upper())  # Output: "PYTHON"' },
+    { topic: "L3", q: "[Week 6 Homework] Write a simple Python program that uses a for loop to print each character in the word 'Egypt' on a separate line.", ans: 'for ch in "Egypt":\n    print(ch)' },
 
-    // L4: Python Lists & Methods
-    { topic: "L4", q: "What is the difference between a String and a List in terms of mutability (Immutable vs. Mutable)?", ans: "• String is Immutable: Its characters cannot be modified in place after creation.\n• List is Mutable: Elements can be added, removed, or changed directly." },
-    { topic: "L4", q: "How can you convert the text 'Python' into a list of characters using the list() function? Write the code?", ans: 'chars = list("Python")\nprint(chars)  # Output: ["P", "y", "t", "h", "o", "n"]' },
-    { topic: "L4", q: "Write Python code to convert the string 'Welcome' into a list of individual characters?", ans: 'letters = list("Welcome")\nprint(letters)' },
-    { topic: "L4", q: "Explain the functional difference between append() and remove() methods in Python lists?", ans: "• append(item): Adds a new element to the end of the list.\n• remove(item): Deletes the first matching element with the specified value from the list." },
-    { topic: "L4", q: "Write Python code to create a list of fruit names, and then remove a specific fruit from it?", ans: 'fruits = ["Apple", "Banana", "Orange"]\nfruits.remove("Banana")\nprint(fruits)' },
-    { topic: "L4", q: "Given the list numbers = [1, 2, 3, 4], write Python code to remove the element 3 from the list?", ans: 'numbers = [1, 2, 3, 4]\nnumbers.remove(3)\nprint(numbers)' },
-    { topic: "L4", q: "Write Python code that checks whether the number 5 exists in the list = [1, 2, 3, 4]?", ans: 'numbers = [1, 2, 3, 4]\nprint(5 in numbers)  # Output: False' },
-    { topic: "L4", q: "Write Python code to create a list containing the names of five students, and then print the fourth element in the list?", ans: 'students = ["Ali", "Omar", "Sara", "Mona", "Nour"]\nprint(students[3])  # Index 3 is the fourth element ("Mona")' },
-    { topic: "L4", q: "Explain how a for loop operates with lists, accompanied by a brief code example?", ans: 'A for loop iterates over each element in the list one by one from start to end:\nitems = [10, 20, 30]\nfor x in items:\n    print(x)' },
-    { topic: "L4", q: "Write a loop that iterates through and prints the elements of the list ['A', 'B', 'C']?", ans: 'for item in ["A", "B", "C"]:\n    print(item)' },
+    // Week 5 & 6: Python Lists
+    { topic: "L4", q: "[Week 5 Test 1] How can you convert the string 'Python' into a list of characters using the list() function? Write the code.", ans: 'chars = list("Python")\nprint(chars)  # Output: ["P", "y", "t", "h", "o", "n"]' },
+    { topic: "L4", q: "[Week 5 Test 1] Write code to create a list of fruit names, then remove a specific fruit.", ans: 'fruits = ["Apple", "Banana", "Mango"]\nfruits.remove("Banana")\nprint(fruits)' },
+    { topic: "L4", q: "[Week 5 Test 2] Explain the difference between 'append()' and 'remove()' in lists.", ans: "• append(item): Adds an element to the end of the list.\n• remove(item): Deletes the first occurrence of the specified element from the list." },
+    { topic: "L4", q: "[Week 5 Test 2] Write code to convert the string 'Welcome' into a list of characters.", ans: 'letters = list("Welcome")\nprint(letters)' },
+    { topic: "L4", q: "[Week 5 Test 3] Write code that checks for the presence of the number 5 in the list [1, 2, 3, 4].", ans: 'nums = [1, 2, 3, 4]\nprint(5 in nums)  # Output: False' },
+    { topic: "L4", q: "[Week 5 Test 3] Explain how a 'for' loop works with lists, and provide an example.", ans: 'A for loop iterates over each item in the list sequentially from first to last:\nitems = [10, 20, 30]\nfor x in items:\n    print(x)' },
+    { topic: "L4", q: "[Week 5 Class Eval] What is the difference between a string and a list in terms of mutability (mutable vs. immutable)?", ans: "• String is Immutable: Its characters cannot be altered directly after creation.\n• List is Mutable: Its elements can be added, removed, or modified in place." },
+    { topic: "L4", q: "[Week 5 Class Eval] Write a loop that prints the elements of the list ['A', 'B', 'C'].", ans: 'for item in ["A", "B", "C"]:\n    print(item)' },
+    { topic: "L4", q: "[Week 5 Homework] Given the list numbers = [1, 2, 3, 4], write code to remove the element 3 from the list.", ans: 'numbers = [1, 2, 3, 4]\nnumbers.remove(3)\nprint(numbers)' },
+    { topic: "L4", q: "[Week 5 Homework] Write code to create a list containing the names of five students, then print the fourth element.", ans: 'students = ["Ali", "Omar", "Sara", "Mona", "Nour"]\nprint(students[3])  # Index 3 is the fourth element ("Mona")' },
+    { topic: "L4", q: "[Week 6 Class Eval] Write a simple Python program that uses a loop to print the elements of the list ['X', 'Y', 'Z'].", ans: 'letters = ["X", "Y", "Z"]\nfor item in letters:\n    print(item)' },
 
-    // L5: Python Functions
-    { topic: "L5", q: "What is meant by a 'function' in programming? And why do programmers prefer using functions instead of writing repetitive code?", ans: "A function is a reusable block of code designed to perform a specific task. Programmers use functions to avoid code duplication, improve readability, and simplify maintenance." },
-    { topic: "L5", q: "Which keyword is used to define a new function in Python? Write the general syntax for defining a function that takes two parameters?", ans: 'Keyword: def\nSyntax:\ndef function_name(param1, param2):\n    # code block\n    return value' },
-    { topic: "L5", q: "State two key rules or guidelines to consider when choosing a name for a function (function_name) in Python?", ans: "1. Must start with a letter or underscore (_) — cannot start with a number.\n2. Cannot contain spaces or be a Python reserved keyword (like if, def, for)." },
-    { topic: "L5", q: "Explain the fundamental difference between parameters and arguments when working with functions in Python?", ans: "• Parameters: Variable names listed inside the function definition parentheses.\n• Arguments: Actual values passed to the function when it is called." },
-    { topic: "L5", q: "Is it possible to perform calculations or use conditional statements (if) within the function? Provide an example using code?", ans: 'Yes, functions can contain calculations and conditions:\ndef check_even(n):\n    if n % 2 == 0:\n        return "Even"\n    return "Odd"' },
-    { topic: "L5", q: "How do functions with parameters facilitate the process of debugging in large-scale programs?", ans: "They divide the program into small, independent modules, making it easy to isolate, test, and fix errors in a specific function without breaking the entire program." },
-    { topic: "L5", q: "Follow the code and state the final output printed on the screen:\ndef add(a, b):\n    return a + b\nresult = add(4, 3)\nprint(result + 2)", ans: "Output: 9\n(Explanation: add(4, 3) returns 7, then 7 + 2 = 9)." },
-    { topic: "L5", q: "Follow the code and state the final output printed on the screen:\ndef multiply(a, b):\n    return a * b\nresult = multiply(5, 2)\nprint(result + 5)", ans: "Output: 15\n(Explanation: multiply(5, 2) returns 10, then 10 + 5 = 15)." },
+    // Week 7: Python Functions
+    { topic: "L5", q: "[Week 7 Test 1] What is meant by a 'function' in programming? And why do programmers prefer using functions instead of writing repetitive code?", ans: "A function is a reusable block of code that performs a specific task. Programmers use functions to avoid code repetition, organize programs, and simplify debugging and maintenance." },
+    { topic: "L5", q: "[Week 7 Test 1] Trace the following code and state the final output printed on the screen:\ndef add(a, b):\n    return a + b\nresult = add(4, 3)\nprint(result + 2)", ans: "Output: 9\n(Explanation: add(4, 3) returns 7, then 7 + 2 = 9)." },
+    { topic: "L5", q: "[Week 7 Test 2] Briefly explain the fundamental difference between parameters and arguments when working with functions in Python.", ans: "• Parameters: Variable names defined inside the function's parentheses.\n• Arguments: Actual values passed into the function when calling it." },
+    { topic: "L5", q: "[Week 7 Test 2] Is it possible to perform mathematical operations or use conditional statements (if) within the body of a function? Provide an illustrative example using code.", ans: 'Yes:\ndef check_number(n):\n    if n % 2 == 0:\n        return "Even"\n    return "Odd"' },
+    { topic: "L5", q: "[Week 7 Test 3] What keyword is used to define a new function in Python? Also, write the general syntax for defining a function that takes two parameters.", ans: 'Keyword: def\nSyntax:\ndef function_name(param1, param2):\n    # code block\n    return result' },
+    { topic: "L5", q: "[Week 7 Test 3] How do functions with parameters facilitate the process of error detection and debugging in large programs?", ans: "They break a large program into small, independent modules, making it easier to test each function separately and isolate where an error occurs." },
+    { topic: "L5", q: "[Week 7 Class Eval] Write a Python program containing a function named calculate_area(L, W) that returns the area of a rectangle (L * W), then call it with L=6 and W=2 and print the result.", ans: 'def calculate_area(L, W):\n    Area = L * W\n    return Area\n\nprint(calculate_area(6, 2))  # Output: 12' },
+    { topic: "L5", q: "[Week 7 Homework] State two of the most important rules and requirements to consider when choosing a function name (function_name) in Python.", ans: "1. Must start with a letter or underscore (_) and cannot start with a number.\n2. Cannot contain spaces or be a Python reserved keyword (e.g., if, def, for)." },
+    { topic: "L5", q: "[Week 7 Homework] Trace the following code and state the final output printed on the screen:\ndef multiply(a, b):\n    return a * b\nresult = multiply(5, 2)\nprint(result + 5)", ans: "Output: 15\n(Explanation: multiply(5, 2) returns 10, then 10 + 5 = 15)." },
 
-    // L6: Error Handling (try...except)
-    { topic: "L6", q: "What is the primary purpose of using the try keyword in Python?", ans: "To enclose a block of code that might cause a runtime error so Python can test it safely without crashing the program." },
-    { topic: "L6", q: "When is the code written inside an except block executed?", ans: "Only when an error (exception) occurs inside the preceding try block." },
-    { topic: "L6", q: "In a try...except, if a user enters a valid integer within the 'try' section, will the code inside the 'except' be executed?", ans: "No, the except block is completely skipped when no error occurs in try." },
-    { topic: "L6", q: "Is it permissible to write an except block without a preceding try block in Python?", ans: "No, it causes a SyntaxError; every except block must follow a try block." },
-    { topic: "L6", q: "Briefly explain the path the Python interpreter takes when an error occurs inside a try block?", ans: "Python immediately stops executing the remaining lines inside try and jumps directly to the matching except block." },
-    { topic: "L6", q: "What is the benefit of specifying the error type next to the 'except' keyword (except ValueError:)?", ans: "It allows the program to catch a specific error type and display a tailored, accurate error message to the user." },
-    { topic: "L6", q: "What is the purpose of using an 'except' block without specifying an error type?", ans: "It acts as a general (catch-all) handler for any unexpected error that was not caught by specific except blocks." },
-    { topic: "L6", q: "Can a single program contain multiple 'except' blocks to handle different types of errors? Provide an example.", ans: 'Yes:\ntry:\n    x = 10 / int(input())\nexcept ValueError:\n    print("Invalid number")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")' },
-    { topic: "L6", q: "Name two types of errors a user might cause when dividing two numbers in Python?", ans: "1. ZeroDivisionError (entering 0 as the denominator).\n2. ValueError (entering text instead of numbers)." },
-    { topic: "L6", q: "Why is it sometimes recommended to combine a 'while True' loop with a try...except structure?", ans: "To keep asking the user repeatedly for input until they enter valid data without crashing the program." },
-    { topic: "L6", q: "What is the function of the 'break' statement when used inside a try block within a 'while True' loop?", ans: "It exits the infinite loop immediately once the input inside try succeeds without errors." },
-    { topic: "L6", q: "Why is the 'break' statement placed immediately after the line that reads valid input in code that uses 'while True' with 'try'?", ans: "Because if the input line succeeds without raising an exception, break exits the loop; if it fails, Python jumps to except before reaching break." },
-    { topic: "L6", q: "Can error handling be applied inside functions using try and except?", ans: "Yes, try and except can be placed inside functions to safely handle invalid arguments or operations." },
-    { topic: "L6", q: "Why is handling user input errors crucial in commercial applications and web programs?", ans: "To ensure a smooth user experience, prevent sudden application crashes, and protect data integrity and security." },
-    { topic: "L6", q: "Suggest an appropriate message to include inside except for a program that asks the user to enter a numerical temperature?", ans: 'print("Invalid input! Please enter a valid numerical temperature.")' },
-    { topic: "L6", q: "What is the expected result of the following code:\ntry:\n    num = int('abc')\nexcept:\n    print('Error!')", ans: "Output: Error!" },
+    // Week 8 & 9: Error Handling (try...except)
+    { topic: "L6", q: "[Week 8 Test 1] What is the primary purpose of using the 'try' keyword in Python?", ans: "To wrap a block of code that may cause an error so Python can test it safely without crashing the program." },
+    { topic: "L6", q: "[Week 8 Test 1] Why is it sometimes recommended to combine a 'while True' loop with a 'try' and 'except' structure?", ans: "To repeatedly prompt the user for input until they enter a valid value without stopping the program." },
+    { topic: "L6", q: "[Week 8 Test 2] When is the code written inside an 'except' block executed?", ans: "Only when a runtime error (exception) occurs inside the preceding try block." },
+    { topic: "L6", q: "[Week 8 Test 2] What is the function of the 'break' statement when used inside a 'try' block within a 'while True' loop?", ans: "It exits the while loop immediately once the input inside try succeeds without errors." },
+    { topic: "L6", q: "[Week 8 Test 3] What is the benefit of specifying the type of error next to the 'except' keyword (e.g., except ValueError:) instead of using a generic 'except:'?", ans: "It allows handling each specific error type differently and displaying a precise, helpful error message to the user." },
+    { topic: "L6", q: "[Week 8 Test 3] In a 'try' and 'except' block, if the user enters a valid integer within the 'try' section, will the code inside the 'except' block be executed?", ans: "No, the except block is skipped when no error occurs." },
+    { topic: "L6", q: "[Week 8 Class Eval] Write a Python program that prompts the user to enter a number, calculates 100 / number, and handles ValueError ('Please enter numbers only!') and ZeroDivisionError ('Cannot divide by zero!').", ans: 'try:\n    num = int(input("Enter a number: "))\n    result = 100 / num\n    print(result)\nexcept ValueError:\n    print("Please enter numbers only!")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero!")' },
+    { topic: "L6", q: "[Week 8 Homework] What is the purpose of using an 'except:' clause without specifying the error type in a program?", ans: "It acts as a general fallback handler to catch any unexpected error not handled by specific except blocks." },
+    { topic: "L6", q: "[Week 8 Homework] Can a single program contain multiple 'except' clauses to handle different types of errors? Illustrate with an example.", ans: 'Yes:\ntry:\n    x = 10 / int(input())\nexcept ValueError:\n    print("Invalid number")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")' },
+    { topic: "L6", q: "[Week 9 Test 1] Name two types of errors a user might cause when dividing two numbers in Python.", ans: "1. ZeroDivisionError (dividing by 0).\n2. ValueError (entering text instead of numbers)." },
+    { topic: "L6", q: "[Week 9 Test 1] Is it permissible to write an except block without a preceding try block in Python?", ans: "No, it causes a SyntaxError." },
+    { topic: "L6", q: "[Week 9 Test 2] Briefly explain the path the Python interpreter takes when an error occurs inside a try block.", ans: "Python immediately stops executing the remaining lines inside try and jumps directly to the matching except block." },
+    { topic: "L6", q: "[Week 9 Test 2] Can error handling be applied inside functions using try and except?", ans: "Yes, try and except can be used inside functions to handle invalid arguments or runtime errors safely." },
+    { topic: "L6", q: "[Week 9 Test 3] Why is the 'break' statement placed immediately after the line that reads valid input in code that uses 'while True' with 'try'?", ans: "Because if reading the input succeeds, break exits the loop; if an error occurs, Python jumps to except before reaching break." },
+    { topic: "L6", q: "[Week 9 Test 3] Why is handling user input errors crucial in commercial applications and web programs?", ans: "To prevent sudden crashes, provide a reliable user experience, and protect system stability and data." },
+    { topic: "L6", q: "[Week 9 Class Eval] Write a Python program that asks the user for their current age (age) as an integer, calculates (age + 5), and prints 'Please enter a whole number representing your age!' on ValueError.", ans: 'try:\n    age = int(input("Enter your age: "))\n    print("Age after 5 years:", age + 5)\nexcept ValueError:\n    print("Please enter a whole number representing your age!")' },
+    { topic: "L6", q: "[Week 9 Homework] Suggest an appropriate message to include inside except for a program that asks the user to enter a numerical temperature.", ans: 'print("Invalid input! Please enter a numerical temperature.")' },
+    { topic: "L6", q: "[Week 9 Homework] What is the expected result of the following code:\ntry:\n    num = int('abc')\nexcept:\n    print('Error!')", ans: "Output: Error!" },
 
-    // L7: AI, Machine Learning & Linear Models
-    { topic: "L7", q: "What is meant by the concept of 'Machine Learning'? Provide a descriptive example?", ans: "Machine Learning is a branch of AI that enables computers to learn from past data and improve their performance without being explicitly programmed.\nExample: Predicting a student's exam score based on past study hours, or filtering spam emails." },
-    { topic: "L7", q: "What is meant by deep learning?", ans: "Deep Learning is a subset of Machine Learning that uses multi-layered artificial neural networks inspired by the human brain to learn from massive amounts of data." },
-    { topic: "L7", q: "What is the practical definition of an artificial intelligence model?", ans: "A mathematical/computational system trained on historical data to recognize patterns and predict outcomes for new, unseen inputs." },
-    { topic: "L7", q: "What is the concept of prediction in artificial intelligence?", ans: "Using patterns learned from past (historical) data to estimate or forecast unknown future outcomes." },
-    { topic: "L7", q: "What are the two fundamental pillars upon which the prediction process in intelligent models relies?", ans: "1. Historical Data (Training Data).\n2. Pattern Recognition / Mathematical Model (learning relationships)." },
-    { topic: "L7", q: "Why is relying on historical data an essential step before making any predictions?", ans: "Because the model needs past examples to discover patterns and calculate accurate values for weights (w) and bias (b)." },
-    { topic: "L7", q: "What happens to an artificial intelligence model if it is deprived of historical and training data?", ans: "The model cannot learn any patterns, weights, or relationships, making it unable to make accurate predictions." },
-    { topic: "L7", q: "What is meant by the concept of traditional programming (rule-based programming)?", ans: "Writing explicit logical instructions and fixed rules (if/else, formulas) that tell the computer exactly how to process inputs into outputs." },
-    { topic: "L7", q: "Name two of the most important characteristics of traditional programming?", ans: "1. Relies on fixed, explicit rules set by the programmer.\n2. Produces deterministic outputs and cannot adapt to new patterns without code changes." },
-    { topic: "L7", q: "Briefly compare traditional programming and an artificial intelligence model in terms of dependency and learning?", ans: "• Traditional Programming: Depends on manual human-written rules and does not learn from data.\n• AI Model: Depends on training data and automatically learns relationships to improve predictions." },
-    { topic: "L7", q: "Why are artificial intelligence algorithms more flexible than traditional programming?", ans: "Because AI models can adapt and update their predictions when given new data without needing a programmer to rewrite the rules." },
-    { topic: "L7", q: "How does the role of a programmer differ when building an artificial intelligence model compared to traditional programming?", ans: "In traditional programming, the programmer writes exact step-by-step rules; in AI, the programmer prepares clean data, selects the model architecture, and trains it to discover rules automatically." },
-    { topic: "L7", q: "What is the simplest model used in artificial intelligence to map inputs to outputs, and what is its mathematical representation?", ans: "The Linear Regression Model, represented as: y = w * x + b" },
-    { topic: "L7", q: "What is the primary benefit of using a linear model for prediction?", ans: "It is simple, fast, easy to interpret, and clearly shows the direct relationship between an input variable (x) and an output prediction (y)." },
-    { topic: "L7", q: "In the linear equation y = w * x + b, what does each symbol (y, w, x, b) represent?", ans: "• y: Predicted output (dependent variable)\n• x: Input feature (independent variable)\n• w: Weight / slope (rate of change per unit of x)\n• b: Bias / constant term (base value when x = 0)" },
-    { topic: "L7", q: "Referring to the table of grades versus study hours (1 hour corresponds to 50 points, 2 hours to 60, and 3 hours to 70), what pattern can be observed?", ans: "Each additional hour of study increases the grade by 10 points, starting from a base score of 40 points (y = 10x + 40)." },
-    { topic: "L7", q: "In a model defined by y = 10x + 40, why does a student receive a score of 40 even when the number of study hours is zero?", ans: "Because when x = 0, y = 10(0) + 40 = 40, which represents the bias/base score (b = 40)." },
-    { topic: "L7", q: "What is the expected result of the following code if the number of study hours is x = 3, given:\ndef predict_grade(x):\n    w = 5\n    b = 10\n    y = w * x + b\n    return y", ans: "Output: 25\n(Calculation: y = 5 * 3 + 10 = 15 + 10 = 25)." }
+    // Week 10 & 11: AI Predictions & Linear Models
+    { topic: "L7", q: "[Week 10 Test 1] What is the concept of prediction in artificial intelligence?", ans: "Using patterns learned from historical (past) data to estimate or forecast unknown future outcomes." },
+    { topic: "L7", q: "[Week 10 Test 1] Briefly compare a traditional program and an artificial intelligence model in terms of dependency and learning.", ans: "• Traditional Program: Depends on fixed human-written rules and does not learn.\n• AI Model: Depends on training data and learns patterns automatically to improve predictions." },
+    { topic: "L7", q: "[Week 10 Test 2] What is meant by the concept of traditional programming (Rule-Based Programming)?", ans: "Writing explicit logical instructions and fixed rules (if/else, formulas) that tell the computer exactly how to process inputs into outputs." },
+    { topic: "L7", q: "[Week 10 Test 2] What are the two fundamental pillars of the prediction process in intelligent models?", ans: "1. Historical Data (Training Data).\n2. Pattern Recognition / Mathematical Model." },
+    { topic: "L7", q: "[Week 10 Test 3] Mention two main characteristics of traditional programming.", ans: "1. Relies on fixed, explicit rules set by the programmer.\n2. Produces fixed deterministic outputs and cannot learn from new data without code edits." },
+    { topic: "L7", q: "[Week 10 Test 3] What is the main benefit of using a linear model for prediction?", ans: "It is simple, fast, easy to interpret, and clearly shows the linear relationship between input (x) and output (y)." },
+    { topic: "L7", q: "[Week 10 Class Eval] Write a Python program with function predict_grade(x) using y = w * x + b where w = 8 and b = 15, then test with x = 4 and print the result.", ans: 'def predict_grade(x):\n    w = 8\n    b = 15\n    y = w * x + b\n    return y\n\nprint(predict_grade(4))  # Output: 47' },
+    { topic: "L7", q: "[Week 10 Homework] What is the scientific definition of an artificial intelligence model?", ans: "A computational/mathematical system trained on historical data to discover patterns and predict outcomes for new inputs." },
+    { topic: "L7", q: "[Week 10 Homework] Referring to the table of scores and study hours (1 hour → 50, 2 hours → 60, 3 hours → 70), what pattern can be observed?", ans: "Each additional hour of study increases the score by 10 points, starting from a base score of 40 points (y = 10x + 40)." },
+    { topic: "L7", q: "[Week 11 Test 1] What is the simplest model used in AI to map inputs to outputs? And what is its mathematical representation?", ans: "The Linear Regression Model, represented mathematically as: y = w * x + b" },
+    { topic: "L7", q: "[Week 11 Test 1] Why are AI algorithms more flexible than traditional programming?", ans: "Because AI models learn from data and automatically adapt their predictions to new inputs without rewriting rules." },
+    { topic: "L7", q: "[Week 11 Test 2] In the linear equation y = w * x + b, what does each symbol (x, y, w, b) represent?", ans: "• x: Input variable (independent feature)\n• y: Predicted output (dependent variable)\n• w: Weight / slope (rate of change)\n• b: Bias / constant term (base value when x = 0)" },
+    { topic: "L7", q: "[Week 11 Test 2] Why is relying on historical data an essential step before making any prediction?", ans: "Because historical data allows the model to discover underlying patterns and accurately determine weights (w) and bias (b)." },
+    { topic: "L7", q: "[Week 11 Test 3] In the grading model y = 10x + 40, why does a student receive 40 points even when the number of study hours is zero?", ans: "Because substituting x = 0 gives y = 10(0) + 40 = 40, which is the constant base score (bias b = 40)." },
+    { topic: "L7", q: "[Week 11 Test 3] How does the role of a programmer in building an artificial intelligence model differ from that in traditional programming?", ans: "In traditional programming, the programmer writes exact step-by-step rules; in AI, the programmer prepares clean training data, chooses the model, and trains it to learn the rules automatically." },
+    { topic: "L7", q: "[Week 11 Class Eval] Write a Python program with function predict_calories(x) using y = w * x + b where w = 120 and b = 200, then test with x = 3 hours and print the result.", ans: 'def predict_calories(x):\n    w = 120\n    b = 200\n    y = w * x + b\n    return y\n\nprint(predict_calories(3))  # Output: 560' },
+    { topic: "L7", q: "[Week 11 Homework] What is the expected result of the following code, given x = 3, w = 5, b = 10?\ndef predict_grade(x):\n    w = 5\n    b = 10\n    y = w * x + b\n    return y", ans: "Output: 25\n(Calculation: y = 5 * 3 + 10 = 25)." },
+    { topic: "L7", q: "[Week 11 Homework] What happens to an artificial intelligence model if it is deprived of historical and training data?", ans: "The model cannot learn any patterns, weights, or relationships, and will fail to make accurate predictions." }
   ];
 
   let revScore = 0;
@@ -1447,7 +1464,8 @@
   }
 
   function updateRevStats() {
-    document.getElementById('scorePill').innerText = `🎯 Score: ${revScore} / 53`;
+    const maxObj = TF_DATA.length + MCQ_DATA.length;
+    document.getElementById('scorePill').innerText = `🎯 Score: ${revScore} / ${maxObj}`;
     document.getElementById('mistakesPill').innerText = `❌ Mistakes: ${revMistakes.size}`;
     document.getElementById('mistakesFilterBtn').innerText = mistakesOnly
       ? "عرض كل الأسئلة"
@@ -1464,7 +1482,6 @@
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     const selectedTopic = document.getElementById('revTopicSelect').value;
 
-    // تحديث عداد الأسئلة في كل تبويب حسب الدرس المختار
     ['tf', 'mcq', 'essay'].forEach(tabKey => {
       const sectionCards = document.getElementById(`section-${tabKey}`).querySelectorAll('.q-card');
       let tabCount = 0;
@@ -1479,7 +1496,7 @@
         if (matchesTopic && matchesSearch) tabCount++;
       });
 
-      const tabLabel = tabKey === 'tf' ? '1. True or False' : (tabKey === 'mcq' ? '2. Multiple Choice' : '3. Essay & Code');
+      const tabLabel = tabKey === 'tf' ? '1. True or False' : (tabKey === 'mcq' ? '2. Multiple Choice' : '3. Essay, Class Eval & Code');
       document.getElementById(`tabBtn-${tabKey}`).innerText = `${tabLabel} (${tabCount})`;
     });
 
@@ -1503,6 +1520,7 @@
   const pMode = urlParams.get('mode');
   if (pMode === 'revision' || pMode === 'flowcharts') switchPortalMode(pMode);
 
+  updateRevStats();
   renderRevision();
   renderFlowcharts();
 </script>
