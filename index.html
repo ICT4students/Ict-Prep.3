@@ -426,7 +426,7 @@
   <div id="portal-revision" class="hidden">
     <div class="controls-card">
       <div class="stats-bar">
-        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 75</span>
+        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 74</span>
         <span class="stat-pill" id="mistakesPill">❌ Mistakes: 0</span>
         <span class="stat-pill" id="visibleCountPill">📋 Showing: All Questions</span>
       </div>
@@ -436,8 +436,8 @@
         <select id="revTopicSelect" onchange="filterRevQuestions()">
           <option value="all">All Lessons (عرض جميع أسئلة الدروس الـ 9)</option>
           <optgroup label="Unit 1: Artificial Intelligence and Programming Languages">
-            <option value="U1L1">Unit 1 - Lesson 1: Computational Thinking and Problem Solving </option>
-            <option value="U1L2">Unit 1 - Lesson 2: Artificial Intelligence Algorithms (+ Flowcharts) </option>
+            <option value="U1L1">Unit 1 - Lesson 1: Computational Thinking and Problem Solving</option>
+            <option value="U1L2">Unit 1 - Lesson 2: Artificial Intelligence Algorithms (+ Flowcharts)</option>
             <option value="U1L3">Unit 1 - Lesson 3: Strings and Lists in Python</option>
             <option value="U1L4">Unit 1 - Lesson 4: Functions with Parameters in Python</option>
             <option value="U1L5">Unit 1 - Lesson 5: Handling User Input Errors in Python</option>
@@ -474,7 +474,7 @@
     <div id="section-essay" class="hidden">
       <div id="fcSymbolsGuideInEssay" class="fc-guide-banner hidden">
         <h3 style="margin:0 0 6px; color:var(--primary);">📊 ملخص رموز خرائط التدفق (Flowcharts Symbols Reference)</h3>
-        <p style="color:#444; margin:0; font-size:14px;">مرجع سريع لأشكال خرائط التدفق القياسية التابعة للدرس الأول:</p>
+        <p style="color:#444; margin:0; font-size:14px;">مرجع سريع لأشكال خرائط التدفق القياسية التابعة للدرس الثاني:</p>
         <div class="symbols-guide">
           <div class="symbol-box">
             <svg width="110" height="44"><rect x="10" y="4" width="90" height="34" rx="17" fill="#f3e6e9" stroke="#800020" stroke-width="2.5"/><text x="55" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#800020">Start / End</text></svg>
@@ -931,7 +931,9 @@
     document.getElementById('timerBox').style.display = 'block';
 
     hwActive = true;
+    secondsLeft = 3 * 60 * 60;
     startTime = Date.now();
+    clearInterval(timerInterval);
     timerInterval = setInterval(() => {
       secondsLeft--;
       const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
@@ -1046,29 +1048,29 @@
     { topic: "U1L1", q: "10. To repeat the execution of a code block a specific number of times to simplify the solution, the for loop is used.", ans: "True", exp: "صحيح (✓): حلقة for تُستخدم لتكرار تنفيذ الكود عدداً محدداً من المرات." },
     { topic: "U1L1", q: "11. In Python, the == operator is used to test equality between two values in conditional statements.", ans: "True", exp: "صحيح (✓): معامل == يُستخدم لاختبار التساوي في الجمل الشرطية." },
     { topic: "U1L1", q: "12. In the example of adding two numbers, abstraction means paying attention to the window color and font type used in the program.", ans: "False", exp: "خطأ (X): التجريد يعني تجاهل التفاصيل الشكلية مثل لون النافذة ونوع الخط." },
-    
+
     // Unit 1 - Lesson 2
     { topic: "U1L2", q: "13. The oval shape in a flowchart represents input and output operations.", ans: "False", exp: "خطأ (X): الشكل البيضاوي للبداية والنهاية، ومتوازي الأضلاع للإدخال والإخراج." },
     { topic: "U1L2", q: "14. The rectangle shape in a flowchart represents arithmetic operations or process execution steps.", ans: "True", exp: "صحيح (✓): المستطيل يمثل العمليات الحسابية وخطوات المعالجة." },
     { topic: "U1L2", q: "15. An algorithm that relies on examining elements of a list to locate a specific element is called a Sorting algorithm.", ans: "False", exp: "خطأ (X): فحص عناصر القائمة لتحديد موقع عنصر معين هو خوارزمية بحث (Search algorithm) وليس فرزاً." },
 
-    // Unit 2 - Lesson 2: Artificial Intelligence and Intellectual Property Rights
+    // Unit 2 - Lesson 2
     { topic: "U2L2", q: "16. Intellectual Property Rights (IPR) protect original creative works such as books, music, software, and digital art.", ans: "True", exp: "صحيح (✓): حقوق الملكية الفكرية تحمي الأعمال الإبداعية والبرمجيات من النسخ غير المصرح به." },
     { topic: "U2L2", q: "17. Presenting AI-generated text or someone else's work as your own without attribution is considered plagiarism.", ans: "True", exp: "صحيح (✓): الانتحال العلمي (Plagiarism) هو نسب أعمال الآخرين أو الذكاء الاصطناعي لنفسك دون إشارة." },
     { topic: "U2L2", q: "18. Creative Commons licenses allow creators to specify how others may legally share or reuse their work.", ans: "True", exp: "صحيح (✓): رخص المشاع الإبداعي تحدد شروط مشاركة وإعادة استخدام المحتوى قانونياً." },
 
-    // Unit 2 - Lesson 3: Cyber Awareness and Dangerous Electronic Games
+    // Unit 2 - Lesson 3
     { topic: "U2L3", q: "19. Sharing personal details such as your home address, school name, or passwords inside online game chats is safe.", ans: "False", exp: "خطأ (X): مشاركة البيانات الشخصية مع الغرباء في الألعاب الإلكترونية يعرضك للاختراق والخطر." },
     { topic: "U2L3", q: "20. Some dangerous electronic games use psychological manipulation to push players toward harmful tasks.", ans: "True", exp: "صحيح (✓): بعض الألعاب الخطرة تستغل التلاعب النفسي لدفع اللاعبين لتنفيذ مهام مؤذية." },
     { topic: "U2L3", q: "21. Setting daily screen-time limits helps prevent gaming addiction and protects academic performance.", ans: "True", exp: "صحيح (✓): تحديد وقت يومي للعب يحمي من الإدمان ويحافظ على المستوى الدراسي." },
 
-    // Unit 2 - Lesson 4: Artificial Intelligence and Deepfakes
+    // Unit 2 - Lesson 4
     { topic: "U2L4", q: "22. Deepfakes use AI (such as GANs and Deep Learning) to create realistic fake videos, audio, or images.", ans: "True", exp: "صحيح (✓): التزييف العميق يعتمد على الذكاء الاصطناعي لتقليد الوجوه والأصوات بواقعية." },
     { topic: "U2L4", q: "23. Every viral video or voice message received online today can be trusted blindly without verification.", ans: "False", exp: "خطأ (X): يجب التحقق من الفيديوهات والرسائل الصوتية من مصادر موثوقة لاحتمال كونها تزييفاً عميقاً." },
     { topic: "U2L4", q: "24. Unnatural lip movements, blurry face edges, and strange lighting can help detect a deepfake video.", ans: "True", exp: "صحيح (✓): عدم تطابق حركة الشفاه وضبابية حواف الوجه من أبرز علامات اكتشاف التزييف العميق." }
   ];
 
-  /* 2. MULTIPLE CHOICE (All 9 Lessons + Interactive Flowchart Diagrams in U1L1) */
+  /* 2. MULTIPLE CHOICE (All 9 Lessons + Interactive Flowchart Diagrams in U1L2) */
   const MCQ_DATA = [
     // Unit 1 - Lesson 1
     { topic: "U1L1", q: "1. When setting specific, logically ordered steps to reach a solution for a specific problem, we are performing the process of:", opts: ["Algorithm design", "Abstraction", "Input identification", "Converting the solution into code"], ans: 0, exp: "صحيح: تصميم الخوارزمية (Algorithm design) هو وضع خطوات منطقية مرتبة للحل." },
@@ -1078,6 +1080,8 @@
     { topic: "U1L1", q: "5. What is the correct result of executing the following code?", code: 'num = 4\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Syntax / Program Error", "Prints nothing"], ans: 1, exp: "صحيح: 4 يقبل القسمة على 2 بدون باقٍ، فيطبع Even." },
     { topic: "U1L1", q: "16. What is the correct output of the following code?", code: 'num = 50\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "Prints nothing"], ans: 1, exp: "صحيح: العدد 50 زوجي فيطبع Even." },
     { topic: "U1L1", q: "18. In the code (sum += i) what does this operation mean in programming?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "صحيح: sum = sum + i." },
+
+    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms (+ Flowcharts)
     {
       topic: "U1L2",
       q: "Flowchart Diagram 1: Complete the missing step inside box [ ? ] in the Flowchart for adding two numbers (A and B):",
@@ -1167,8 +1171,6 @@
       ans: 1,
       exp: "يبدأ العداد M = 1 ويطبع 1 ثم 2 ثم 3، وعندما يصبح M = 4 يتوقف التكرار."
     },
-
-    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms
     { topic: "U1L2", q: "Which type of algorithm executes instructions sequentially one after another from start to finish?", opts: ["Iterative algorithm", "Conditional algorithm", "Sequential algorithm", "Sorting algorithm"], ans: 2, exp: "صحيح: الخوارزمية المتسلسلة (Sequential) تنفذ الخطوات بالترتيب من البداية للنهاية." },
     { topic: "U1L2", q: "How do Artificial Intelligence (AI) algorithms differ from traditional algorithms?", opts: ["They follow fixed manual steps only", "They learn patterns from data and improve over time", "They cannot use Python", "They never need training"], ans: 1, exp: "صحيح: خوارزميات الذكاء الاصطناعي تتعلم الأنماط من البيانات وتتحسن بمرور الوقت." },
 
@@ -1224,16 +1226,14 @@
     { topic: "U2L4", q: "44. What should you do if a caller from an unknown number sounds like a relative urgently asking for money?", opts: ["Hang up and call them back on their known saved phone number to verify", "Transfer money immediately", "Give your bank password", "Ignore the risk"], ans: 0, exp: "صحيح: أغلق المكالمة واتصل بقريبك على رقمه المحفوظ لديك للتحقق من هويته." }
   ];
 
-  /* 3. ESSAY & CODE QUESTIONS (All 9 Lessons) */
+  /* 3. ESSAY & CODE QUESTIONS (All 9 Lessons — Strictly Mapped) */
   const ESSAY_DATA = [
-    // Unit 1 - Lesson 1
+    // Unit 1 - Lesson 1: Computational Thinking and Problem Solving
     { topic: "U1L1", q: "31. Define computational thinking?", ans: "Computational thinking is a structured way to solve problems that is similar to how a computer works." },
     { topic: "U1L1", q: "33. State the basic steps of computational thinking skills when facing a new problem?", ans: "1. Decomposition (break the problem into smaller parts to make it easier to understand and solve).\n2. Pattern recognition (look for similarities between problems).\n3. Abstraction (focus on important information and ignore unnecessary details).\n4. Algorithm design (set out specific, ordered steps to solve the problem)." },
-    { topic: "U1L1", q: "34. Define 'algorithm,' and briefly explain the purpose of using sorting algorithms in programming?", ans: "An algorithm is a set of arranged and logical steps to solve a specific problem.\nSorting algorithms are used to arrange data in order so it is easier to organize and work with (for example: arranging numbers from smallest to largest)." },
     { topic: "U1L1", q: "36. Explain why it is preferable to use the float data type instead of int when calculating an average?", ans: "To avoid losing accuracy if the result is a decimal number." },
-    { topic: "U1L1", q: "37. Write a simple Python program that uses a for loop to print each character in the word 'Egypt' on a separate line?", ans: 'for letter in "Egypt":\n    print(letter)' },
 
-    // Unit 1 - Lesson 2
+    // Unit 1 - Lesson 2: Artificial Intelligence Algorithms (+ Flowcharts)
     { topic: "U1L2", q: "1. Define the term 'Algorithm', and briefly explain the purpose of using Sorting algorithms in programming?", ans: "Algorithm: A set of clear, logically ordered instructions designed to solve a specific problem or perform a task.\nPurpose of Sorting algorithms: Organize data (rearrange data elements into a specified logical order, such as arranging numbers from smallest to largest)." },
     { topic: "U1L2", q: "2. Write Python code for a sequential algorithm that takes the username as input and prints it preceded by the word 'Hello'?", ans: 'print("Enter your name:")\nname = input()\nprint("Hello", name)' },
     { topic: "U1L2", q: "3. Compare traditional algorithms and Artificial Intelligence (AI) algorithms in terms of their nature of operation (fixed steps vs. learning from data)?", ans: "• Traditional algorithms: Use fixed steps, do not change, totally programmed.\n• Artificial Intelligence (AI) algorithms: Learn from data, improve over time, depend on training." },
@@ -1242,22 +1242,23 @@
     { topic: "U1L2", q: "6. Mention the characteristics of conditional algorithms and provide an illustrative example?", ans: '• Depends on evaluating a condition (True or False).\n• Branches into different execution paths.\nExample (Checking student grade):\nif grade >= 50:\n    print("Passed")\nelse:\n    print("Failed")' },
     { topic: "U1L2", q: "7. Explain the difference between Search algorithms and Sorting algorithms?", ans: "• Search algorithms: Locate a specific element inside a list or collection.\n• Sorting algorithms: Rearrange data elements into a specified logical order (e.g., arranging numbers from smallest to largest)." },
     { topic: "U1L2", q: "8. Explain how a Loop algorithm is executed to print the word 'Hello' five times in Python?", ans: 'A for loop repeats writing "Hello" 5 times (for index values 0 to 4):\nfor i in range(5):\n    print("Hello")' },
-    { topic: "U1L1", q: "9. What is the primary function of the Decision shape (Diamond symbol) in flowcharts?", ans: "The diamond shape represents a decision or comparison step in flowcharts.\nIt branches into two or more paths (True/False) based on evaluating a logical condition." },
+    { topic: "U1L2", q: "9. What is the primary function of the Decision shape (Diamond symbol) in flowcharts?", ans: "The diamond shape represents a decision or comparison step in flowcharts.\nIt branches into two or more paths (True/False) based on evaluating a logical condition." },
     { topic: "U1L2", q: "10. Why is using a Loop better than manually writing statements multiple times in code?", ans: "Using loops minimizes code length, repeats a set of instructions automatically, and makes the program easier to write and modify." },
     { topic: "U1L2", q: "32. What is meant by deep learning?", ans: "Deep learning is an advanced type of machine learning that uses neural networks to imitate how the human brain works." },
+    { topic: "U1L2", q: "34. Define 'algorithm,' and briefly explain the purpose of using sorting algorithms in programming?", ans: "An algorithm is a set of arranged and logical steps to solve a specific problem.\nSorting algorithms are used to arrange data in order so it is easier to organize and work with (for example: arranging numbers from smallest to largest)." },
     { topic: "U1L2", q: "35. What is the difference between traditional algorithms and artificial intelligence algorithms?", ans: "• AI algorithms: Learn from data, rely on training, can improve over time (Example: A system learns from examples and data).\n• Traditional algorithms: Follow fixed steps, do not change, fully programmed (Example: A program sorts numbers in specific order)." },
 
-    // Unit 1 - Lesson 3
-    { topic: "U1L3", q: "11. Define a String in Python, and provide a code example?", ans: 'A String is an ordered sequence of textual characters used to store data in Python.\nExample: name = "Amira"' },
+    // Unit 1 - Lesson 3: Strings and Lists in Python
+    { topic: "U1L3", q: "11. Define a String in Python, and provide a code example?", ans: 'A String is an ordered sequence of textual characters used to store data in Python.\nExample: name = "Bishoy"' },
     { topic: "U1L3", q: "12. Explain how you can access the last character of the string 'Python' using Indexing?", ans: 'To access the last character, use the negative index [-1]:\ntext = "Python"\nprint(text[-1])  # Output: n' },
     { topic: "U1L3", q: "13. What are the common uses of the len() function with strings? Provide an example?", ans: 'The len() function is used to count / calculate the number of characters in a string.\nExample:\nword = "Python"\nprint(len(word))  # Output: 6' },
-    { topic: "U1L3", q: "14. How can you check whether a specific character exists inside a string using the in operator?", ans: 'The in operator is used to search for a character or text inside a string and returns True or False.\nExample:\nname = "Amira"\nif "a" in "Amira":\n    print("found")\nelse:\n    print("not found")' },
+    { topic: "U1L3", q: "14. How can you check whether a specific character exists inside a string using the in operator?", ans: 'The in operator is used to search for a character or text inside a string and returns True or False.\nExample:\nname = "Ahmed"\nif "A" in name:\n    print("found")\nelse:\n    print("not found")' },
     { topic: "U1L3", q: "15. What are the key essential properties/characteristics of Strings in Python?", ans: "1. Sequence of characters enclosed in single (' ') or double (\" \") quotes.\n2. Immutable: Cannot be modified in-place after creation.\n3. Indexed: Characters can be accessed using zero-based indices." },
     { topic: "U1L3", q: "16. How can you access the first and last character in a string using indexing in Python?", ans: "To access the first character, use positive index [0] (e.g., text[0]).\nTo access the last character, use negative index [-1] (e.g., text[-1])." },
     { topic: "U1L3", q: "17. Write Python code to check whether the character 'e' exists in the word 'apple'?", ans: 'word = "apple"\nif "e" in word:\n    print("found")\nelse:\n    print("not found")' },
     { topic: "U1L3", q: "18. What is the fundamental difference between positive indexing and negative indexing in Python strings?", ans: "• Positive Indexing: Starts from 0 at the leftmost character (0, 1, 2, 3...).\n• Negative Indexing: Starts from -1 at the rightmost character (-1, -2, -3...)." },
     { topic: "U1L3", q: "19. Write a simple Python program using a for loop to print each character of the word 'Science' on a separate line?", ans: 'for letter in "Science":\n    print(letter)' },
-    { topic: "U1L3", q: "20. Which function/method is used to convert text characters to uppercase letters in Python? Give an example?", ans: 'The .upper() method.\nExample:\nname = "amira"\nprint(name.upper())  # Output: AMIRA' },
+    { topic: "U1L3", q: "20. Which function/method is used to convert text characters to uppercase letters in Python? Give an example?", ans: 'The .upper() method.\nExample:\nname = "python"\nprint(name.upper())  # Output: PYTHON' },
     { topic: "U1L3", q: "21. How can you convert the text 'Python' into a list of characters using the list() function? Write the code?", ans: 'text = "Python"\nletters = list(text)\nprint(letters)  # Output: ["P", "y", "t", "h", "o", "n"]' },
     { topic: "U1L3", q: "22. Write Python code to create a list of fruit names, and then remove a specific fruit from it?", ans: 'fruits = ["Apple", "Banana", "Orange"]\nfruits.remove("Banana")\nprint(fruits)' },
     { topic: "U1L3", q: "23. Explain the functional difference between append() and remove() methods in Python lists?", ans: "• append(): Adds a new element to the end of the list.\n• remove(): Removes an element from the list." },
@@ -1267,9 +1268,10 @@
     { topic: "U1L3", q: "27. What is the difference between a String and a List in terms of mutability (Immutable vs. Mutable)?", ans: "• String (Immutable): Characters cannot be changed, replaced, deleted, or modified directly once created.\n• List (Mutable): Elements can be added, removed, or modified directly." },
     { topic: "U1L3", q: "28. Write a loop that iterates through and prints the elements of the list ['A', 'B', 'C']?", ans: 'letters = ["A", "B", "C"]\nfor item in letters:\n    print(item)' },
     { topic: "U1L3", q: "29. Given the list numbers = [1, 2, 3, 4], write Python code to remove the element 3 from the list?", ans: 'numbers = [1, 2, 3, 4]\nnumbers.remove(3)\nprint(numbers)' },
-    { topic: "U1L3", q: "30. Write Python code to create a list containing the names of five students, and then print the fourth element in the list?", ans: 'students = ["Yara", "Marwa", "Rozy", "Amira", "Sally"]\nprint(students[3])  # Output: Amira' },
+    { topic: "U1L3", q: "30. Write Python code to create a list containing the names of five students, and then print the fourth element in the list?", ans: 'students = ["Ali", "Omar", "Sara", "Mona", "Nour"]\nprint(students[3])  # Output: Mona' },
+    { topic: "U1L3", q: "37. Write a simple Python program that uses a for loop to print each character in the word 'Egypt' on a separate line?", ans: 'for letter in "Egypt":\n    print(letter)' },
 
-    // Unit 1 - Lesson 4
+    // Unit 1 - Lesson 4: Functions with Parameters in Python
     { topic: "U1L4", q: "38. What is meant by a 'function' in programming? And why do programmers prefer using functions instead of writing repetitive code?", ans: "A function is a set of instructions written once and used several times inside a program.\nBenefits: Avoid repetition, organize code, make it easier to understand and edit, and allow reuse." },
     { topic: "U1L4", q: "39. Follow the code and state the final output printed on the screen:\ndef add(a, b):\n    return a + b\nresult = add(4, 3)\nprint(result + 2)", ans: "Output: 9\n(Calculation: result = 4 + 3 = 7, then 7 + 2 = 9)." },
     { topic: "U1L4", q: "40. Explain the fundamental difference between parameters and arguments when working with functions in Python?", ans: "• Parameters: The inputs/variables listed in the function definition (e.g., a and b in def add(a, b):).\n• Arguments: The actual values sent to a function when calling it (e.g., (2, 8))." },
@@ -1279,7 +1281,7 @@
     { topic: "U1L4", q: "44. State two key rules or guidelines to consider when choosing a name for a function (function_name) in Python?", ans: "1. Start with a letter or an underscore (_).\n2. A function name cannot start with a digit.\n3. Avoid reserved words such as if and for.\n4. Avoid spaces and special characters." },
     { topic: "U1L4", q: "45. Follow the code and state the final output printed on the screen:\ndef multiply(a, b):\n    return a * b\nresult = multiply(5, 2)\nprint(result + 5)", ans: "Output: 15\n(Calculation: result = 5 * 2 = 10, then 10 + 5 = 15)." },
 
-    // Unit 1 - Lesson 5
+    // Unit 1 - Lesson 5: Handling User Input Errors in Python
     { topic: "U1L5", q: "46. What is the primary purpose of using the try keyword in Python?", ans: "To enclose code that might cause an error so Python can test it safely without crashing the program." },
     { topic: "U1L5", q: "47. Why is it sometimes recommended to combine a 'while True' loop with a try...except structure?", ans: "To keep asking the user for input repeatedly until they enter a valid value." },
     { topic: "U1L5", q: "48. When is the code written inside an except block executed?", ans: "Only when an error occurs inside the try block." },
@@ -1297,7 +1299,7 @@
     { topic: "U1L5", q: "60. Suggest an appropriate message to include inside except for a program that asks the user to enter a numerical temperature?", ans: 'print("Please enter a valid numeric temperature!")' },
     { topic: "U1L5", q: "61. What is the expected result of the following code:\ntry:\n    num = int('abc')\nexcept:\n    print('Error!')", ans: "Output: Error!" },
 
-    // Unit 2 - Lesson 1
+    // Unit 2 - Lesson 1: Prediction Using an Artificial Intelligence Model
     { topic: "U2L1", q: "62. What is the concept of prediction in artificial intelligence?", ans: "Prediction is estimating an unknown value based on historical data by discovering a specific pattern within the data." },
     { topic: "U2L1", q: "63. Briefly compare traditional programming and an artificial intelligence model in terms of dependency and learning?", ans: "• Traditional programming: Depends on fixed commands, cannot learn, cannot change.\n• Artificial intelligence: Depends on data, learns from data, can change and improve." },
     { topic: "U2L1", q: "64. What is meant by the concept of traditional programming (rule-based programming)?", ans: "Traditional programming is a set of instructions (fixed rules) that are always executed step-by-step to achieve a specific result." },
@@ -1463,7 +1465,7 @@
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     const selectedTopic = document.getElementById('revTopicSelect').value;
 
-    // إظهار مرجع رموز خرائط التدفق داخل تبويب المقالي فقط عند اختيار الدرس الأول
+    // إظهار مرجع رموز خرائط التدفق داخل تبويب المقالي فقط عند اختيار الدرس الثاني
     document.getElementById('fcSymbolsGuideInEssay').classList.toggle('hidden', selectedTopic !== 'U1L2');
 
     ['tf', 'mcq', 'essay'].forEach(tabKey => {
