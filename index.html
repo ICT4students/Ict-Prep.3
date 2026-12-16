@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXX9LFKC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ICT - Eng: Bishoy Nabil | Prep.3 Official Portal</title>
@@ -350,7 +350,7 @@
       border: 1px solid #dec3ca;
       border-radius: 8px;
       font-size: 14.5px;
-      white-space: pre-line;
+      white-space: pre-wrap;
     }
     .model-answer.show { display: block; }
 
@@ -953,19 +953,21 @@
 
   function finishHomework() {
     if (!hwActive) return;
-    // 1. منع التسليم قبل مرور.... (....)
-const elapsedCheck = Math.floor((Date.now() - startTime) / 1000);
-if (elapsedCheck < 500) {
-  alert("⚠️ لا يمكن تسليم الواجب بهذه السرعة، يرجى مراجعة إجاباتك أولاً.");
-  return;
-}
 
-// 2. التأكد من حل جميع أسئلة الصح والخطأ والاختياري (20 سؤالاً)
-const answeredCount = document.querySelectorAll('#hwQuestionsContainer input[type="radio"]:checked').length;
-if (answeredCount < 20) {
-  alert(`⚠️ يرجى حل جميع الأسئلة أولاً (تم حل ${answeredCount} من 20 سؤالاً فقط).`);
-  return;
-}
+    // 1. منع التسليم قبل مرور المدة المحددة
+    const elapsedCheck = Math.floor((Date.now() - startTime) / 1000);
+    if (elapsedCheck < 500) {
+      alert("⚠️ لا يمكن تسليم الواجب بهذه السرعة، يرجى مراجعة إجاباتك أولاً.");
+      return;
+    }
+
+    // 2. التأكد من حل جميع أسئلة الصح والخطأ والاختياري (20 سؤالاً)
+    const answeredCount = document.querySelectorAll('#hwQuestionsContainer input[type="radio"]:checked').length;
+    if (answeredCount < 20) {
+      alert(`⚠️ يرجى حل جميع الأسئلة أولاً (تم حل ${answeredCount} من 20 سؤالاً فقط).`);
+      return;
+    }
+
     hwActive = false;
     clearInterval(timerInterval);
 
@@ -1355,12 +1357,16 @@ if (answeredCount < 20) {
   let currentRevTab = 'tf';
 
   function escapeHtml(text) {
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function renderRevision() {
     document.getElementById('section-tf').innerHTML = TF_DATA.map((item, i) => `
-      <div class="q-card" id="card-tf-${i}" data-topic="${item.topic}" data-search="${(item.q + ' ' + TOPIC_NAMES[item.topic]).toLowerCase()}">
+      <div class="q-card" id="card-tf-${i}" data-topic="${item.topic}" data-search="${escapeHtml((item.q + ' ' + TOPIC_NAMES[item.topic]).toLowerCase())}">
         <div class="topic-tag">${TOPIC_NAMES[item.topic]}</div>
         <div class="q-header"><span class="q-num">T/F</span><div class="q-text">${item.q}</div></div>
         <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
@@ -1373,7 +1379,7 @@ if (answeredCount < 20) {
 
     const letters = ['A', 'B', 'C', 'D'];
     document.getElementById('section-mcq').innerHTML = MCQ_DATA.map((item, i) => `
-      <div class="q-card" id="card-mcq-${i}" data-topic="${item.topic}" data-search="${(item.q + ' ' + (item.code || '') + ' ' + TOPIC_NAMES[item.topic]).toLowerCase()}">
+      <div class="q-card" id="card-mcq-${i}" data-topic="${item.topic}" data-search="${escapeHtml((item.q + ' ' + (item.code || '') + ' ' + TOPIC_NAMES[item.topic]).toLowerCase())}">
         <div class="topic-tag">${TOPIC_NAMES[item.topic]}</div>
         <div class="q-header"><span class="q-num">MCQ</span><div class="q-text">${item.q}</div></div>
         ${item.code ? `<pre class="code-snippet">${escapeHtml(item.code)}</pre>` : ''}
@@ -1386,7 +1392,7 @@ if (answeredCount < 20) {
     `).join('');
 
     document.getElementById('essayCardsList').innerHTML = ESSAY_DATA.map((item, i) => `
-      <div class="q-card" id="card-essay-${i}" data-topic="${item.topic}" data-search="${(item.q + ' ' + item.ans + ' ' + TOPIC_NAMES[item.topic]).toLowerCase()}">
+      <div class="q-card" id="card-essay-${i}" data-topic="${item.topic}" data-search="${escapeHtml((item.q + ' ' + item.ans + ' ' + TOPIC_NAMES[item.topic]).toLowerCase())}">
         <div class="topic-tag">${TOPIC_NAMES[item.topic]}</div>
         <div class="q-header"><span class="q-num">Essay</span><div class="q-text">${item.q}</div></div>
         <button class="essay-toggle" onclick="toggleRevEssay(${i}, this)">👁️ Show Model Answer (إظهار الإجابة النموذجية)</button>
